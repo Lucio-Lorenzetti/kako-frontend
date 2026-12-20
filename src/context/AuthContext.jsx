@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import Logo from "../assets/logo-kako-blanco.png";
 
@@ -12,7 +11,6 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -30,12 +28,12 @@ export const AuthProvider = ({ children }) => {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           setUser(null);
-          navigate("/login");
+          // No navegamos: las rutas privadas redirigen solas (RutaPrivada) y
+          // las publicas, como la home, siguen visibles.
         }
       })
       .finally(() => setLoading(false));
     // Solo debe correr una vez, al montar la app.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const login = (token, userData = null) => {
@@ -54,6 +52,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
+      localStorage.removeItem("reserva_pendiente");
       setUser(null);
     }
   };

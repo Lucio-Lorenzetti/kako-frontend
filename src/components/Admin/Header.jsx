@@ -19,8 +19,7 @@ export default function Header() {
   };
 
   // 🔹 Función para ir al Home (logo)
-  const goHome = async () => {
-    await logout(); // <- opcional: también cerrar sesión
+  const goHome = () => {
     navigate("/"); // <- home público
   };
 

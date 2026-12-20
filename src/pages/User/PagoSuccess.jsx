@@ -1,11 +1,14 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../../api/api";
+import { parseFechaLocal } from "../../utils/fechas";
 import "../../styles/User/Pagos.css";
 import Logo from "../../assets/Logo-Color.png";
 import CopyRight from "../../components/Home/CopyRight";
 
 const WHATSAPP_PHONE = "5492915024986";
+const INTENTOS_MAX = 10;
+const INTERVALO_MS = 3000;
 
 function mapReservaBackend(data) {
   return {
@@ -14,7 +17,7 @@ function mapReservaBackend(data) {
     cantidad_jugadores: data.cantidad_jugadores,
     buscar_pareja: data.buscar_pareja,
     necesita_paleta: data.necesita_paleta,
-    dia: new Date(data.turno.fecha).toLocaleDateString("es-AR"),
+    dia: parseFechaLocal(data.turno.fecha).toLocaleDateString("es-AR"),
     hora: data.turno.hora.slice(0, 5),
     cancha: data.turno.cancha,
   };
@@ -23,50 +26,66 @@ function mapReservaBackend(data) {
 export default function PagoSuccess() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const paymentId = searchParams.get("payment_id") || searchParams.get("collection_id");
+
+  // "verificando" | "confirmado" | "sin_confirmar"
+  const [estado, setEstado] = useState(paymentId ? "verificando" : "sin_confirmar");
   const [reserva, setReserva] = useState(null);
-  const [cargando, setCargando] = useState(true);
   const [wpEnviado, setWpEnviado] = useState(false);
 
+  // Solo damos el pago por bueno cuando el backend ya tiene la reserva creada
+  // por el webhook de Mercado Pago: consultamos cada 3 s, hasta 10 veces.
   useEffect(() => {
-    // Fuente principal: lo que guardamos en el navegador ANTES de pagar (ver
-    // ConfirmarReserva.jsx). No depende de que el webhook de Mercado Pago ya
-    // haya confirmado el pago del lado del backend, asi el usuario nunca queda
-    // esperando una pantalla que no llega si ese webhook tarda o falla.
-    const pendienteRaw = localStorage.getItem("reserva_pendiente");
-    if (pendienteRaw) {
+    if (!paymentId) return;
+
+    let cancelado = false;
+    let timer;
+    let intentos = 0;
+
+    const consultar = async () => {
+      intentos += 1;
       try {
-        setReserva(JSON.parse(pendienteRaw));
-        setCargando(false);
-      } catch {
-        console.warn("reserva_pendiente invalida en localStorage");
-      }
-    }
-
-    // Mejor esfuerzo: si el backend ya tiene la reserva confirmada, preferimos
-    // esos datos (mas autoritativos) por encima de lo guardado antes de pagar.
-    api
-      .get("/mis-reservas/ultima")
-      .then((res) => {
-        if (res.data && res.data.turno) {
-          setReserva(mapReservaBackend(res.data));
+        const res = await api.get(`/pagos/${encodeURIComponent(paymentId)}`);
+        if (cancelado) return;
+        if (res.data?.estado === "confirmado" && res.data.reserva?.turno) {
+          setReserva(mapReservaBackend(res.data.reserva));
+          setEstado("confirmado");
+          return;
         }
-      })
-      .catch((err) => {
-        console.error("No se pudo confirmar la reserva contra el backend:", err);
-      })
-      .finally(() => setCargando(false));
-  }, []);
+      } catch (err) {
+        if (cancelado) return;
+        console.error("No se pudo consultar el pago:", err);
+      }
 
-  if (cargando) {
+      if (intentos >= INTENTOS_MAX) {
+        setEstado("sin_confirmar");
+      } else {
+        timer = setTimeout(consultar, INTERVALO_MS);
+      }
+    };
+
+    consultar();
+
+    return () => {
+      cancelado = true;
+      clearTimeout(timer);
+    };
+  }, [paymentId]);
+
+  if (estado === "verificando") {
     return (
       <>
-        <p>Cargando información de la reserva...</p>
+        <section className="pagos-section">
+          <div className="overlay-pagos">
+            <img src={Logo} alt="Logo cancha" className="logo" />
+            <h1 className="pagoExitoso">Verificando tu pago…</h1>
+            <h3 className="subtitulo-pago">Esto puede tardar unos segundos.</h3>
+          </div>
+        </section>
         <CopyRight />
       </>
     );
   }
-
-  const paymentId = searchParams.get("payment_id") || searchParams.get("collection_id");
 
   const message = reserva
     ? `
@@ -83,8 +102,7 @@ Hora: ${reserva.hora}
 Cancha: ${reserva.cancha}
 `
     : `
-Hola! Acabo de pagar una reserva pero no me aparecieron los datos en la pantalla de confirmación.${paymentId ? `\nID de pago: ${paymentId}` : ""}
-Les mando esto para que confirmen mi turno a mano.
+Hola! Hice un pago por una reserva y todavía no me figura confirmado.${paymentId ? `\nNúmero de operación: ${paymentId}` : ""}
 `;
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
@@ -95,15 +113,24 @@ Les mando esto para que confirmen mi turno a mano.
       <div className="overlay-pagos">
         <img src={Logo} alt="Logo cancha" className="logo" />
 
-        <h1 className="pagoExitoso">¡Pago exitoso!</h1>
-
-        <h3 className="subtitulo-pago">
-          Tu pago fue acreditado correctamente.
-          <br />
-          {reserva
-            ? "Último paso: enviá la reserva por WhatsApp para confirmar el turno."
-            : "No pudimos recuperar los datos de tu reserva automáticamente, pero no te preocupes: escribinos por WhatsApp y la confirmamos a mano."}
-        </h3>
+        {reserva ? (
+          <>
+            <h1 className="pagoExitoso">¡Pago recibido!</h1>
+            <h3 className="subtitulo-pago">
+              Último paso: enviá la reserva por WhatsApp para confirmar el turno.
+            </h3>
+          </>
+        ) : (
+          <>
+            <h1 className="pagoExitoso">Todavía no confirmamos tu pago</h1>
+            <h3 className="subtitulo-pago">
+              Todavía no recibimos la confirmación de Mercado Pago.
+              {paymentId
+                ? ` Si ya pagaste, escribinos por WhatsApp con este número de operación: ${paymentId}.`
+                : " Si ya pagaste, escribinos por WhatsApp y lo revisamos."}
+            </h3>
+          </>
+        )}
 
         <div className="pagos-box">
           {!wpEnviado ? (
@@ -112,12 +139,9 @@ Les mando esto para que confirmen mi turno a mano.
               target="_blank"
               rel="noopener noreferrer"
               className="btn-general btn-wp"
-              onClick={() => {
-                setWpEnviado(true);
-                localStorage.removeItem("reserva_pendiente");
-              }}
+              onClick={() => setWpEnviado(true)}
             >
-              Enviar reserva por WhatsApp
+              {reserva ? "Enviar reserva por WhatsApp" : "Escribir por WhatsApp"}
             </a>
           ) : (
             <button

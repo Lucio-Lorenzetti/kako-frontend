@@ -9,6 +9,7 @@ const Reserva = () => {
   const [canchaSeleccionada, setCanchaSeleccionada] = useState("interior");
   const [precios, setPrecios] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [errorCarga, setErrorCarga] = useState(false);
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
 
@@ -22,6 +23,7 @@ const Reserva = () => {
 
   const cargarDatos = () => {
     setLoading(true);
+    setErrorCarga(false);
     api.get("/turnos")
       .then((res) => {
         // Manejamos si el backend devuelve {turnos:[], precios:{}} o solo el array
@@ -34,6 +36,7 @@ const Reserva = () => {
       })
       .catch((err) => {
         console.error("Error cargando datos:", err);
+        setErrorCarga(true);
         setLoading(false);
       });
 
@@ -52,6 +55,15 @@ const Reserva = () => {
     precio: canchaSeleccionada === "interior" ? (precios.interior ?? 0) : (precios.exterior ?? 0),
     sena: canchaSeleccionada === "interior" ? (precios.sena_interior ?? 0) : (precios.sena_exterior ?? 0)
   } : { precio: "...", sena: "..." };
+
+  const canchaHabilitada = precios
+    ? (canchaSeleccionada === "interior"
+        ? precios.habilitada_interior
+        : precios.habilitada_exterior) !== false
+    : true;
+
+  const formatearPrecio = (valor) =>
+    typeof valor === "number" ? valor.toLocaleString("es-AR") : valor;
 
   // Lógica de Fechas (Formato YYYY-MM-DD, en horario LOCAL)
   // Ojo: toISOString() convierte a UTC y en Argentina (UTC-3) eso puede
@@ -94,13 +106,20 @@ const Reserva = () => {
       
       <div className="precios-info">
         <p>
-          El valor del turno es de <strong>${info.precio}</strong>.<br />
-          La reserva se cofnirma abonando una seña de <strong>${info.sena}</strong>.<br />
+          El valor del turno es de <strong>${formatearPrecio(info.precio)}</strong>.<br />
+          La reserva se confirma abonando una seña de <strong>${formatearPrecio(info.sena)}</strong>.<br />
           Si tenés alguna duda, podés comunicarte con nosotros por WhatsApp.
         </p>
       </div>
 
-      {loading ? <p>Cargando turnos...</p> : (
+      {loading ? <p>Cargando turnos...</p> : errorCarga ? (
+        <div>
+          <p className="error">No pudimos cargar los turnos.</p>
+          <button type="button" onClick={cargarDatos}>Reintentar</button>
+        </div>
+      ) : !canchaHabilitada ? (
+        <p>Por ahora la cancha no toma reservas online.</p>
+      ) : (
         <div className="reserva-container">
           {Object.keys(turnosPorDia).length > 0 ? (
             Object.entries(turnosPorDia).map(([fecha, lista]) => (
@@ -111,7 +130,8 @@ const Reserva = () => {
                     <button 
                       key={t.id} 
                       className={`turno ${t.estado}`}
-                      disabled={t.estado !== "disponible"}
+                      disabled={t.estado !== "disponible" || t.retenido}
+                      title={t.retenido ? "Otra persona lo está pagando" : undefined}
                       onClick={() => irAReservar(t)}
                     >
                       {t.hora.slice(0, 5)}

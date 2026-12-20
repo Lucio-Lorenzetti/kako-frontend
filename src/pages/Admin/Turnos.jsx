@@ -14,13 +14,14 @@ export default function Turnos() {
 
   const fetchTurnos = () => {
     setLoading(true);
+    setError(null);
     api
       .get("/admin/turnos")
       .then((res) => {
         setTurnos(Array.isArray(res.data) ? res.data : []);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch(() => {
         setError("Error al cargar turnos");
         setLoading(false);
       });
@@ -105,6 +106,9 @@ export default function Turnos() {
             </div>
           )}
         </div>
+
+        {loading && <p>Cargando turnos...</p>}
+        {error && <p className="error">{error}</p>}
 
         {!loading && !error && (
           <div className="general-table-wrapper">

@@ -52,39 +52,36 @@ export default function Dashboard() {
         setSenaExterior(res.data.sena_exterior != null ? Math.round(res.data.sena_exterior) : "");
         setRequiere4Interior(!!res.data.requiere_4_jugadores_interior);
         setRequiere4Exterior(!!res.data.requiere_4_jugadores_exterior);
+        setHabilitadoInterior(res.data.habilitada_interior !== false);
+        setHabilitadoExterior(res.data.habilitada_exterior !== false);
       })
       .catch((err) => console.error(err.response?.data || err.message));
-
-    // Traer habilitación de canchas desde localStorage
-    const interiorLS = localStorage.getItem("interiorHabilitada");
-    const exteriorLS = localStorage.getItem("exteriorHabilitada");
-    setHabilitadoInterior(interiorLS === null ? true : interiorLS === "true");
-    setHabilitadoExterior(exteriorLS === null ? true : exteriorLS === "true");
   }, []);
 
   // ───────────────────────────────
   // Alternar habilitación de canchas
   // ───────────────────────────────
+  // Se guarda en el servidor: una cancha deshabilitada no muestra turnos ni acepta pagos
   const toggleCancha = (cancha) => {
-    if (cancha === "Interior") {
-      const nuevoEstado = !habilitadoInterior;
-      setHabilitadoInterior(nuevoEstado);
-      localStorage.setItem("interiorHabilitada", nuevoEstado);
-      alert(
-        `La cancha Interior ahora está ${
-          nuevoEstado ? "HABILITADA" : "DESHABILITADA"
-        }.`
-      );
-    } else if (cancha === "Exterior") {
-      const nuevoEstado = !habilitadoExterior;
-      setHabilitadoExterior(nuevoEstado);
-      localStorage.setItem("exteriorHabilitada", nuevoEstado);
-      alert(
-        `La cancha Exterior ahora está ${
-          nuevoEstado ? "HABILITADA" : "DESHABILITADA"
-        }.`
-      );
-    }
+    const actual = cancha === "Interior" ? habilitadoInterior : habilitadoExterior;
+    const setHabilitado = cancha === "Interior" ? setHabilitadoInterior : setHabilitadoExterior;
+    const nuevoEstado = !actual;
+
+    api
+      .put(`/admin/canchas/${cancha}/habilitada`, { habilitada: nuevoEstado })
+      .then((res) => {
+        const habilitada = res.data?.habilitada ?? nuevoEstado;
+        setHabilitado(habilitada);
+        alert(
+          `La cancha ${cancha} ahora está ${
+            habilitada ? "HABILITADA" : "DESHABILITADA"
+          }.`
+        );
+      })
+      .catch((err) => {
+        console.error(err.response?.data || err.message);
+        alert(`No pudimos cambiar el estado de la cancha ${cancha}.`);
+      });
   };
 
   // Alternar si la cancha exige 4 jugadores obligatoriamente (se guarda recien
@@ -122,6 +119,12 @@ export default function Dashboard() {
     const montoPrecio = parseFloat(cancha === "Interior" ? precioInterior : precioExterior);
     const montoSena = parseFloat(cancha === "Interior" ? senaInterior : senaExterior);
     const requiere4 = cancha === "Interior" ? requiere4Interior : requiere4Exterior;
+
+    // VALIDACIÓN: precio y seña completos (un campo vacío da NaN)
+    if (isNaN(montoPrecio) || isNaN(montoSena)) {
+      alert("Completá precio y seña antes de guardar.");
+      return;
+    }
 
     // VALIDACIÓN: La seña no puede ser mayor al precio
     if (montoSena > montoPrecio) {

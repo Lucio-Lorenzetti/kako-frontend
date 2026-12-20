@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import MercadoPagoButton from "../../components/Home/MercadoPagoButton";
 import api from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
+import { parseFechaLocal } from "../../utils/fechas";
 import Header from "../../components/Auth/Header";
 import CopyRight from "../../components/Home/CopyRight";
 import "../../styles/User/ConfirmarReserva.css";
@@ -62,7 +63,7 @@ const ConfirmarReserva = () => {
   }, [requiere4]);
 
   const isFormValid = () => {
-    if (!turno || !turno.id || turno.precio * Number(jugadores) <= 0) {
+    if (!turno || !turno.id || !(Number(turno.sena) > 0)) {
       return false;
     }
 
@@ -133,7 +134,7 @@ const ConfirmarReserva = () => {
               )}
               <p className="precio-total">
                 Monto de la seña a pagar: $
-                {(turno.sena * Number(jugadores)).toLocaleString("es-AR")}
+                {Number(turno.sena).toLocaleString("es-AR")}
               </p>
             </label>
 
@@ -163,47 +164,35 @@ const ConfirmarReserva = () => {
 
             <div className="boton-container">
               {!isFormValid() && (
-                <button
-                  type="button"
-                  className="btn-reservar disabled"
-                  disabled
-                  onClick={() =>
-                    setError(
-                      "Por favor completá tu número de WhatsApp correctamente (10 dígitos)."
-                    )
-                  }
-                >
-                  Completá los datos para pagar
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className="btn-reservar disabled"
+                    disabled
+                    onClick={() =>
+                      setError(
+                        "Por favor completá tu número de WhatsApp correctamente (10 dígitos)."
+                      )
+                    }
+                  >
+                    Completá los datos para pagar
+                  </button>
+                  <p className="nota-requiere4">
+                    {telefono.length !== 10
+                      ? "Ingresá tu WhatsApp de 10 dígitos para pagar."
+                      : "No pudimos calcular la seña de este turno. Probá con otro horario."}
+                  </p>
+                </>
               )}
 
               {isFormValid() && (
                 <MercadoPagoButton
-                  monto={turno.sena * Number(jugadores)}
-                  descripcion={`Reserva cancha ${turno.cancha} - ${new Date(
-                    turno.fecha
-                  ).toLocaleDateString("es-AR")} ${turno.hora.slice(0, 5)}hs`}
                   reservaData={{
                     turno_id: turno.id,
                     cantidad_jugadores: jugadores,
                     buscar_pareja: buscoPareja === "true",
                     whatsapp: telefono,
                     necesita_paleta: prestamoPaletas === "true",
-                  }}
-                  onBeforePago={() => {
-                    localStorage.setItem(
-                      "reserva_pendiente",
-                      JSON.stringify({
-                        nombre_jugador: user?.name,
-                        whatsapp: telefono,
-                        cantidad_jugadores: jugadores,
-                        buscar_pareja: buscoPareja === "true",
-                        necesita_paleta: prestamoPaletas === "true",
-                        dia: new Date(turno.fecha).toLocaleDateString("es-AR"),
-                        hora: turno.hora.slice(0, 5),
-                        cancha: turno.cancha,
-                      })
-                    );
                   }}
                 />
 
@@ -215,7 +204,7 @@ const ConfirmarReserva = () => {
           <div className="picker-col">
             <div className="picker-card">
               <h3>Fecha</h3>
-              <p>{new Date(turno.fecha).toLocaleDateString("es-AR")}</p>
+              <p>{parseFechaLocal(turno.fecha).toLocaleDateString("es-AR")}</p>
             </div>
             <div className="picker-card">
               <h3>Hora</h3>
