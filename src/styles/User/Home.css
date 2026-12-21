@@ -1,0 +1,1265 @@
+/* =====================================================
+   Home. Paleta de marca: violeta y celeste del logo; texto #333.
+   Cada sección: foto de fondo a pantalla completa, sin velos de color.
+   El contenido va en paneles translúcidos para que se lea.
+   ===================================================== */
+
+:root {
+  --hm-violeta: #96779d;   /* rgb(150,119,157) */
+  --hm-celeste: #7aa6c7;   /* rgb(122,166,199) */
+  --hm-texto: #333333;
+  --hm-blanco: #ffffff;
+  --hm-focus: #ffe066;
+  --hm-radius: 18px;
+  --hm-header-h: 44px;
+}
+
+/* ---------- Header compacto ---------- */
+
+.hm-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--hm-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(14px, 3vw, 40px);
+  background: rgba(150, 119, 157, 0.7);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  color: var(--hm-blanco);
+  box-shadow: 0 2px 12px rgba(51, 51, 51, 0.12);
+}
+
+.hm-header__logo {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hm-header__logo img {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.hm-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hm-nav a,
+.hm-nav a:visited,
+.hm-nav__link {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--hm-blanco);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.hm-nav a:hover,
+.hm-nav__link:hover {
+  color: var(--hm-blanco);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hm-nav__admin {
+  margin-left: 6px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--hm-blanco);
+  border-radius: 999px;
+  background: none;
+  color: var(--hm-blanco);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.hm-nav__admin:hover {
+  background: var(--hm-blanco);
+  color: var(--hm-violeta);
+}
+
+.hm-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+
+.hm-menu-btn span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--hm-blanco);
+}
+
+/* ---------- Foco visible ---------- */
+
+.hm-btn:focus-visible,
+.hm-nav a:focus-visible,
+.hm-nav__link:focus-visible,
+.hm-nav__admin:focus-visible,
+.hm-menu-btn:focus-visible,
+.hm-header__logo:focus-visible,
+.hm-slot:focus-visible {
+  outline: 3px solid var(--hm-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones ---------- */
+
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.hm-btn:hover {
+  filter: brightness(0.95);
+}
+
+.hm-btn:active {
+  transform: translateY(1px);
+}
+
+.hm-btn--primary {
+  background: var(--hm-celeste);
+  color: var(--hm-texto);
+}
+
+.hm-btn--ghost {
+  border: 2px solid var(--hm-violeta);
+  color: var(--hm-texto);
+  background: var(--hm-blanco);
+}
+
+.hm-btn--wa {
+  background: var(--hm-celeste);
+  color: var(--hm-texto);
+}
+
+/* ---------- Secciones: 100% del alto, foto de fondo ---------- */
+
+.hm-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: calc(var(--hm-header-h) + 24px) clamp(16px, 4vw, 56px) 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--hm-texto);
+}
+
+.hm-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hm-screen > *:not(.hm-bg, picture) {
+  position: relative;
+  z-index: 1;
+}
+
+.hm-section__inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Panel translúcido: deja ver la foto y asegura lectura */
+.hm-glass {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 24px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.hm-eyebrow {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 0 0 5px;
+  border-bottom: 3px solid var(--hm-violeta);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hm-violeta);
+}
+
+.hm-screen h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  line-height: 1.05;
+  font-weight: 800;
+}
+
+.hm-section__lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+/* ---------- Hero: foto completa + logo grande a un lado ---------- */
+
+.hm-hero {
+  padding-bottom: 32px;
+}
+
+.hm-hero__img {
+  transform: scale(1.06);
+  animation: hm-zoom 20s ease-out forwards;
+}
+
+.hm-hero__inner {
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 48px);
+}
+
+/* Logo: 75% del alto de la pantalla (se achica solo si no entra a lo ancho).
+   Entrada, una sola vez (LogoAnimado.jsx): las letras suben desde una máscara con
+   una foto adentro, se llenan con su color, aparece el muñequito y pega.
+   Los estilos base son el estado final; las animaciones parten de antes. */
+.hm-hero__marca {
+  --hm-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --hm-entrada-salida: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: min(calc(75svh * 2039 / 1056), 100%);
+  aspect-ratio: 2039 / 1056;
+}
+
+/* .hm-hero sube la especificidad: si no, el atajo "animation" de cada capa pisa esto */
+.hm-hero .hm-hero__marca * {
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.hm-hero .hm-marca--anima * {
+  animation-play-state: running;
+}
+
+.hm-hero .hm-marca--quieta * {
+  animation: none;
+}
+
+/* Sombra ya desenfocada en la imagen: un filter acá se recalcularía en cada cuadro */
+.hm-marca__sombra {
+  position: absolute;
+  left: -4.9%;
+  top: -8.5%;
+  width: 109.8%;
+  height: 118.9%;
+  opacity: 0.5;
+  animation: hm-aparece 0.8s 1.3s var(--hm-salida);
+}
+
+.hm-letra {
+  position: absolute;
+  clip-path: inset(-1px);
+}
+
+.hm-letra__sube,
+.hm-forma,
+.hm-forma__color {
+  position: absolute;
+  inset: 0;
+}
+
+.hm-letra__sube {
+  animation: hm-letra-sube 0.9s calc(var(--i) * 70ms) var(--hm-salida);
+}
+
+.hm-forma {
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.hm-forma__foto {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  animation: hm-foto-corre 2.6s linear;
+}
+
+.hm-forma__color {
+  inset: -1px;
+  background: var(--hm-violeta);
+  animation: hm-color-llena 0.7s calc(1.5s + var(--i) * 50ms) var(--hm-entrada-salida);
+}
+
+.hm-forma__color--celeste {
+  background: var(--hm-celeste);
+}
+
+.hm-forma--cuerpo {
+  opacity: 0;
+  animation: hm-parche 0.3s 2.4s ease;
+}
+
+.hm-forma--brazo {
+  opacity: 0;
+  animation: hm-parche 0.3s 3.3s ease;
+}
+
+.hm-marca__figura,
+.hm-marca__brazo {
+  position: absolute;
+}
+
+.hm-marca__figura {
+  animation: hm-aparece 0.4s 2.3s var(--hm-salida);
+}
+
+/* El brazo gira desde el hombro: amague, golpe y vuelta, una sola vez */
+.hm-marca__brazo {
+  transform-origin: 18.3% 96.4%;
+  animation:
+    hm-aparece 0.4s 2.3s var(--hm-salida),
+    hm-golpe 1s 2.7s;
+}
+
+/* Repetición, cada tanto: el logo queda en su lugar, el color se retira y deja ver
+   la foto, vuelve a llenar las letras y el muñequito pega de nuevo */
+.hm-hero .hm-marca--repite * {
+  animation: none;
+}
+
+.hm-hero .hm-marca--repite .hm-forma__foto {
+  animation: hm-foto-corre 4s linear;
+}
+
+.hm-hero .hm-marca--repite .hm-forma__color {
+  animation: hm-color-repite 2.6s calc(var(--i) * 50ms) var(--hm-entrada-salida);
+}
+
+.hm-hero .hm-marca--repite .hm-marca__brazo {
+  animation: hm-golpe 1s 3s;
+}
+
+.hm-hero__panel {
+  flex: 0 0 clamp(340px, 30vw, 540px);
+  padding: clamp(24px, 3vw, 40px);
+  animation: hm-rise 0.9s 0.35s ease-out both;
+}
+
+.hm-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.9rem, 3vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.hm-hero__lead {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.hm-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hm-hero__facts {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(150, 119, 157, 0.3);
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hm-hero__facts li::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--hm-celeste);
+  vertical-align: 1px;
+}
+
+@keyframes hm-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
+
+@keyframes hm-letra-sube {
+  from { transform: translateY(103%); }
+}
+
+@keyframes hm-foto-corre {
+  from { transform: scale(1.12) translateX(3%); }
+  to { transform: scale(1.12) translateX(-3%); }
+}
+
+@keyframes hm-color-llena {
+  from { transform: translateY(103%); }
+}
+
+/* El salto de arriba hacia abajo no se ve: pasa fuera de la letra */
+@keyframes hm-color-repite {
+  0% { transform: none; }
+  30%, 65% { transform: translateY(-103%); }
+  65.01% { transform: translateY(103%); }
+  100% { transform: none; }
+}
+
+@keyframes hm-aparece {
+  from { opacity: 0; }
+}
+
+@keyframes hm-parche {
+  from { opacity: 1; }
+}
+
+@keyframes hm-golpe {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+  35% { transform: rotate(9deg); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  60% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes hm-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Turnos: grilla días x horarios ---------- */
+
+.hm-turnos__panel {
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.hm-turnos__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-bottom: 18px;
+}
+
+.hm-chips {
+  display: flex;
+  gap: 10px;
+}
+
+.hm-chip {
+  display: flex;
+  flex-direction: column;
+  min-width: 130px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--hm-blanco);
+  border-left: 4px solid var(--hm-violeta);
+  font-size: 13px;
+  color: #555;
+}
+
+.hm-chip strong {
+  font-size: 21px;
+  color: var(--hm-texto);
+}
+
+.hm-filas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hm-fila {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Día y número con el mismo tamaño de letra */
+.hm-fila__dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 0;
+  border-radius: 12px;
+  background: var(--hm-violeta);
+  color: var(--hm-blanco);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hm-fila__dia small,
+.hm-fila__dia strong {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.hm-fila__dia small {
+  text-transform: capitalize;
+}
+
+.hm-slots {
+  display: grid;
+  grid-template-columns: repeat(var(--hm-cols, 7), minmax(72px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.hm-slot {
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--hm-celeste);
+  color: var(--hm-texto);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.hm-slot:hover:not(:disabled) {
+  filter: brightness(0.93);
+  transform: translateY(-1px);
+}
+
+.hm-slot:disabled {
+  background: #e9e9e9;
+  color: #777;
+  font-weight: 600;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.hm-slot:enabled {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Brillo que cruza la grilla cada tanto, por detrás de la hora */
+.hm-slot:enabled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: var(--hm-blanco);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Próximo turno libre: anillo violeta fijo, que late cada tanto */
+.hm-slot--proximo {
+  box-shadow: 0 0 0 3px var(--hm-violeta);
+}
+
+.hm-slot--proximo::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--hm-violeta);
+  border-radius: 13px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hm-slot--nada {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px dashed #d6d1dc;
+  color: #999;
+  cursor: default;
+}
+
+.hm-fila__vacia {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.hm-leyenda {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hm-leyenda span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 4px;
+  vertical-align: -1px;
+}
+
+.hm-leyenda .libre::before { background: var(--hm-celeste); }
+.hm-leyenda .ocupado::before { background: #e9e9e9; }
+.hm-leyenda .proximo::before { background: var(--hm-celeste); box-shadow: 0 0 0 2px var(--hm-violeta); }
+
+.hm-empty {
+  padding: 22px;
+  border-radius: var(--hm-radius);
+  background: var(--hm-blanco);
+}
+
+.hm-error {
+  margin: 0 0 14px;
+  color: #8a1f24;
+  font-weight: 700;
+}
+
+/* ---------- Servicios: tarjetas de foto completa ---------- */
+
+/* Encabezado de sección: barra a todo el ancho, título a la izquierda y bajada a la derecha */
+.hm-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 18px;
+  padding: 18px 28px 20px;
+}
+
+.hm-titulo h2 {
+  margin: 0;
+}
+
+.hm-titulo .hm-section__lead {
+  max-width: 62ch;
+  text-align: right;
+}
+
+/* Tarjetas con texto chico: un poco más opacas para que se lean sobre la foto */
+.hm-paso.hm-glass,
+.hm-card__info.hm-glass {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Mosaico: la tarjeta grande ocupa 2/3; las otras dos, apiladas a la derecha.
+   Cuál es la grande cambia sola o al pasar el mouse (Servicios.jsx). */
+.hm-servicios .hm-section__inner {
+  max-width: 1500px;
+}
+
+.hm-cards {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "s0 s1"
+    "s0 s2";
+  gap: 18px;
+  height: clamp(420px, calc(100svh - var(--hm-header-h) - 230px), 720px);
+}
+
+.hm-card--slot0 { grid-area: s0; }
+.hm-card--slot1 { grid-area: s1; }
+.hm-card--slot2 { grid-area: s2; }
+
+.hm-card {
+  position: relative;
+  min-height: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.hm-card--slot1,
+.hm-card--slot2 {
+  cursor: pointer;
+}
+
+.hm-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hm-card__info {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: 18px;
+}
+
+/* En la tarjeta grande el panel es más grande, pero no cruza toda la foto */
+.hm-card--slot0 .hm-card__info {
+  left: 22px;
+  bottom: 22px;
+  right: auto;
+  max-width: min(45%, 500px);
+  padding: 26px 30px;
+}
+
+.hm-card.hm-card--slot0 h3 {
+  font-size: 2.2rem;
+}
+
+.hm-card.hm-card--slot0 p {
+  font-size: 17px;
+}
+
+/* Cambio de tarjeta grande: las tarjetas se mueven a su nuevo lugar */
+::view-transition-group(hm-servicio-0),
+::view-transition-group(hm-servicio-1),
+::view-transition-group(hm-servicio-2) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(hm-servicio-0),
+::view-transition-old(hm-servicio-1),
+::view-transition-old(hm-servicio-2),
+::view-transition-new(hm-servicio-0),
+::view-transition-new(hm-servicio-1),
+::view-transition-new(hm-servicio-2) {
+  height: 100%;
+  object-fit: cover;
+}
+.hm-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--hm-violeta);
+}
+
+.hm-card p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.hm-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-card li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(122, 166, 199, 0.25);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Cómo reservar ---------- */
+
+
+.hm-pasos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-paso {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 24px;
+  border-top: 4px solid var(--hm-celeste);
+}
+
+/* Títulos de paso con alto fijo de 2 líneas: las descripciones arrancan alineadas */
+.hm-paso h3 {
+  min-height: 2.5em;
+}
+
+.hm-paso__num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--hm-violeta);
+  color: var(--hm-blanco);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.hm-paso__num::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--hm-violeta);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hm-paso h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--hm-violeta);
+}
+
+.hm-paso p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+/* ---------- Contacto ---------- */
+
+/* Contacto: el bloque ocupa el 70% del alto de la sección */
+.hm-contacto__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: stretch;
+  height: 70svh;
+  max-width: 1500px;
+}
+
+.hm-contacto__panel h2 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+}
+
+.hm-contacto__panel .hm-eyebrow {
+  font-size: 15px;
+}
+
+.hm-contacto__panel .hm-info dt {
+  font-size: 15px;
+}
+
+.hm-contacto__panel .hm-info dd {
+  margin-bottom: 22px;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+}
+
+.hm-contacto__panel .hm-btn {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+/* Contacto sin tarjeta: el texto va directo sobre la foto */
+.hm-contacto__panel {
+  align-self: center;
+  color: var(--hm-blanco);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.hm-contacto__panel .hm-eyebrow,
+.hm-contacto__panel .hm-info dt {
+  color: var(--hm-blanco);
+  border-color: var(--hm-blanco);
+}
+
+.hm-contacto__panel .hm-btn {
+  text-shadow: none;
+}
+
+.hm-info {
+  margin: 16px 0 24px;
+}
+
+.hm-info dt {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hm-violeta);
+}
+
+.hm-info dd {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.hm-contacto__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hm-map {
+  height: 100%;
+  min-height: 360px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.hm-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .hm-pasos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hm-menu-btn {
+    display: flex;
+  }
+
+  .hm-nav {
+    position: absolute;
+    top: var(--hm-header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px 14px 16px;
+    background: var(--hm-violeta);
+    display: none;
+  }
+
+  .hm-nav.is-open {
+    display: flex;
+  }
+
+  .hm-nav a,
+  .hm-nav__link {
+    padding: 13px 12px;
+    font-size: 16px;
+  }
+
+  .hm-nav__admin {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .hm-hero__inner {
+    flex-direction: column;
+  }
+
+  .hm-hero__marca {
+    width: min(calc(30svh * 2039 / 1056), 100%);
+  }
+
+  .hm-hero__panel {
+    flex-basis: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hm-titulo .hm-section__lead {
+    text-align: left;
+  }
+
+  .hm-cards,
+  .hm-contacto__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-contacto__grid {
+    height: auto;
+  }
+
+  /* Celular: títulos y contacto centrados, botones a todo el ancho */
+  .hm-titulo,
+  .hm-titulo .hm-section__lead,
+  .hm-turnos__head,
+  .hm-contacto__panel {
+    text-align: center;
+  }
+
+  .hm-titulo {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hm-turnos__head,
+  .hm-chips,
+  .hm-leyenda {
+    justify-content: center;
+  }
+
+  .hm-contacto__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hm-contacto__cta .hm-btn {
+    justify-content: center;
+  }
+
+  .hm-map,
+  .hm-map iframe {
+    width: 100%;
+    height: 340px;
+    min-height: 0;
+  }
+
+  /* En celular todas las tarjetas de servicios tienen el panel igual, de lado a lado */
+  .hm-card.hm-card--slot0 .hm-card__info {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    padding: 14px 18px;
+  }
+
+  .hm-card.hm-card--slot0 h3 {
+    font-size: 1.35rem;
+  }
+
+  .hm-card.hm-card--slot0 p {
+    font-size: 15px;
+  }
+
+  .hm-cards {
+    height: auto;
+    grid-template-rows: none;
+    grid-template-areas: none;
+  }
+
+  .hm-card[class*="hm-card--slot"] {
+    grid-area: auto;
+    height: 420px;
+  }
+
+  /* En celular el día es una celda más y los horarios bajan de línea:
+     con 7 horarios quedan 2 filas de 4 (día + 7) */
+  .hm-fila {
+    grid-template-columns: repeat(var(--hm-cols-movil, 4), minmax(0, 1fr));
+    gap: 6px;
+    align-items: stretch;
+  }
+
+  .hm-slots {
+    display: contents;
+  }
+
+  .hm-fila__dia {
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 0;
+    font-size: 15px;
+  }
+
+  .hm-fila__vacia {
+    grid-column: 2 / -1;
+    align-self: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .hm-pasos {
+    grid-template-columns: 1fr;
+  }
+
+  .hm-hero__actions .hm-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Entradas al llegar a cada sección (utils/aparecer.js) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-fila:not([data-visto]),
+  .hm-card:not([data-visto]),
+  .hm-paso:not([data-visto]) {
+    opacity: 0;
+  }
+
+  /* Turnos: los horarios se encienden en cascada, de arriba a la izquierda a abajo a la derecha */
+  .hm-fila[data-visto] {
+    animation: hm-aparece 0.3s calc(var(--fila) * var(--hm-paso-fila, 50ms)) ease backwards;
+  }
+
+  .hm-fila[data-visto] .hm-slot {
+    animation: hm-slot-prende 0.45s
+      calc(120ms + var(--fila) * var(--hm-paso-fila, 50ms) + var(--col, 0) * 40ms)
+      cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .hm-fila[data-visto] .hm-slot--proximo::after {
+    animation: hm-late 12s 1.2s infinite;
+  }
+
+  /* Cada 12 s un brillo cruza los horarios libres en diagonal y vuelve a latir el próximo */
+  .hm-fila[data-visto] .hm-slot:enabled::before {
+    animation: hm-brillo 12s calc(3s + (var(--fila) + var(--col)) * 110ms) ease infinite;
+  }
+
+  /* Servicios: las tarjetas entran de a una y las fotos quedan en paneo lento */
+  .hm-card[data-visto] {
+    animation: hm-card-entra 0.8s calc(var(--i) * var(--hm-paso-card, 130ms))
+      cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .hm-card__img {
+    animation: hm-paneo 14s ease-in-out infinite alternate;
+  }
+
+  .hm-card:nth-child(2) .hm-card__img {
+    animation-duration: 17s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+/* Cómo reservar: los pasos entran en orden, y cada 10 s una ola los recorre del 1 al 5:
+   la tarjeta sube y su número crece con un latido */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-paso[data-visto] {
+    --hm-turno-ola: calc(2.5s + var(--i) * 450ms);
+    animation:
+      hm-card-entra 0.7s calc(var(--i) * var(--hm-paso-card, 130ms)) cubic-bezier(0.23, 1, 0.32, 1) backwards,
+      hm-paso-sube 10s var(--hm-turno-ola) infinite;
+  }
+
+  .hm-paso[data-visto] .hm-paso__num {
+    animation: hm-num-crece 10s var(--hm-turno-ola) infinite;
+  }
+
+  .hm-paso[data-visto] .hm-paso__num::after {
+    animation: hm-recorre 10s var(--hm-turno-ola) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  }
+}
+
+/* En celular cada fila y tarjeta aparece al llegar a ella: sin demora extra */
+@media (max-width: 860px) {
+  .hm-filas { --hm-paso-fila: 0ms; }
+  .hm-cards,
+  .hm-pasos { --hm-paso-card: 0ms; }
+}
+
+@keyframes hm-slot-prende {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+/* Dos latidos y pausa */
+@keyframes hm-late {
+  0%, 14% { opacity: 0.9; transform: none; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  13%, 27%, 100% { opacity: 0; transform: scale(1.22, 1.45); }
+}
+
+/* Cada vuelta: el movimiento pasa al principio y el resto es pausa */
+@keyframes hm-paso-sube {
+  0%, 11%, 100% { transform: none; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+  4.5% { transform: translateY(-14px); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+}
+
+@keyframes hm-num-crece {
+  0%, 11%, 100% { transform: none; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+  4.5% { transform: scale(1.3); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+}
+
+@keyframes hm-recorre {
+  0%, 3% { opacity: 0; transform: none; }
+  4% { opacity: 1; transform: none; }
+  14%, 100% { opacity: 0; transform: scale(2.1); }
+}
+
+@keyframes hm-brillo {
+  0%, 9%, 100% { opacity: 0; }
+  3% { opacity: 0.6; }
+}
+
+@keyframes hm-card-entra {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+}
+
+@keyframes hm-paneo {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.13) translate(-2%, 1.5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero__img,
+  .hm-hero__marca *,
+  .hm-hero__panel {
+    animation: none;
+  }
+
+  .hm-hero__img {
+    transform: none;
+  }
+
+  .hm-btn,
+  .hm-slot {
+    transition: none;
+  }
+}

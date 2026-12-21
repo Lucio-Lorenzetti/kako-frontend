@@ -1,8 +1,6 @@
 // src/pages/Admin/Usuarios.jsx
 import React, { useEffect, useState } from "react";
 import api from "../../api/api";
-import "../../styles/Admin/Usuarios.css";
-import "../../styles/Admin/GlobalsAdmin.css";
 
 export default function Usuarios() {
   const [usuarios, setUsuarios] = useState([]);
@@ -94,17 +92,17 @@ export default function Usuarios() {
       : sortedUsuarios.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div className="usuarios-container">
-      <div className="general-card">
-        <h2 className="general-title">Gestión de Usuarios</h2>
-        <p className="general-description">
+    <div className="pn-pagina">
+      <div className="hm-glass pn-panel">
+        <h1>Gestión de Usuarios</h1>
+        <p className="pn-bajada">
           Administrá los roles y estados de los usuarios registrados.
         </p>
 
         {/* Filtros Centrados */}
-        <div className="general-filters">
-          <label>
-            Buscar por nombre o apellido:{" "}
+        <div className="pn-filtros">
+          <label className="hm-campo">
+            Nombre o apellido
             <input
               type="text"
               value={searchTerm}
@@ -115,8 +113,8 @@ export default function Usuarios() {
             />
           </label>
 
-          <label>
-            Mostrar:
+          <label className="hm-campo">
+            Por página
             <select
               value={perPage}
               onChange={(e) => {
@@ -134,32 +132,32 @@ export default function Usuarios() {
 
           {/* Paginación Inline */}
           {perPage !== "all" && totalPages > 1 && (
-            <div className="general-pagination-inline">
-              <button
+            <div className="pn-paginas">
+              <button className="hm-btn hm-btn--ghost hm-btn--chico" aria-label="Página anterior"
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                 disabled={currentPage === 1}
               >
-                ◀
+                ‹
               </button>
               <span>
                 {currentPage} / {totalPages}
               </span>
-              <button
+              <button className="hm-btn hm-btn--ghost hm-btn--chico" aria-label="Página siguiente"
                 onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
                 disabled={currentPage === totalPages}
               >
-                ▶
+                ›
               </button>
             </div>
           )}
         </div>
 
-        {loading && <p className="usuarios-loading">Cargando usuarios...</p>}
-        {error && <p className="usuarios-error">{error}</p>}
+        {loading && <p>Cargando usuarios...</p>}
+        {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
 
         {!loading && !error && (
-          <div className="general-table-wrapper">
-            <table className="general-table">
+          <div className="pn-tabla">
+            <table>
               <thead>
                 <tr>
                   <th>Nombre</th>
@@ -181,7 +179,7 @@ export default function Usuarios() {
                           onChange={(e) =>
                             handleUsuarioChange(usuario.id, "role", e.target.value)
                           }
-                          className={`estado-select ${usuario.role?.toLowerCase() || ""}`}
+                          className={`pn-control ${usuario.role?.toLowerCase() || ""}`}
                         >
                           <option value="user">Usuario</option>
                           <option value="admin">Admin</option>
@@ -194,7 +192,7 @@ export default function Usuarios() {
                           onChange={(e) =>
                             handleUsuarioChange(usuario.id, "estado", e.target.value)
                           }
-                          className={`estado-select ${usuario.estado?.toLowerCase() || ""}`}
+                          className={`pn-control ${usuario.estado?.toLowerCase() || ""}`}
                         >
                           <option value="Activo">Activo</option>
                           <option value="Inactivo">Inactivo</option>
@@ -202,7 +200,7 @@ export default function Usuarios() {
                       </td>
                       <td>
                         <button
-                          className="usuarios-delete-btn"
+                          className="hm-btn hm-btn--peligro hm-btn--chico"
                           onClick={() => handleEliminarUsuario(usuario.id)}
                         >
                           Eliminar

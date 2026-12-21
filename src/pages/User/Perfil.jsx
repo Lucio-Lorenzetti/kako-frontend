@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import Header from "../../components/Home/Header";
-import CopyRight from "../../components/Home/CopyRight";
+import Pagina from "../../components/Pagina";
 import CambiarPassword from "../../components/Account/CambiarPassword";
 import { useAuth } from "../../context/AuthContext";
-import "../../styles/Auth.css";
+import Fondo from "../../assets/web/pasos.webp";
+import FondoMovil from "../../assets/web/pasos-movil.webp";
 
 export default function Perfil() {
   const navigate = useNavigate();
@@ -15,18 +15,14 @@ export default function Perfil() {
   };
 
   return (
-    <>
-      <Header />
-      <section className="auth-container">
-        <div className="auth-card">
-          <h1>Mi Cuenta</h1>
-          <CambiarPassword />
-          <button type="button" className="perfil-logout-btn" onClick={handleLogout}>
-            Cerrar sesión
-          </button>
-        </div>
-      </section>
-      <CopyRight />
-    </>
+    <Pagina fondo={Fondo} fondoMovil={FondoMovil}>
+      <h1>Mi cuenta</h1>
+      <CambiarPassword />
+      <p className="pg-link">
+        <button type="button" className="hm-btn hm-btn--ghost hm-btn--ancho" onClick={handleLogout}>
+          Cerrar sesión
+        </button>
+      </p>
+    </Pagina>
   );
 }

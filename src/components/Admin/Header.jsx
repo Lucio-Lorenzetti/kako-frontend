@@ -1,79 +1,67 @@
-// src/components/Admin/Header.jsx
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // 👈 importar navigate
-import Logo from "../../assets/logo-kako-blanco.png";
-import "../../styles/Admin/AdminHeader.css";
+import { NavLink, useNavigate } from "react-router-dom";
+import Logo from "../../assets/web/logo-blanco.webp";
 import { useAuth } from "../../context/AuthContext";
 
+const links = [
+  { a: "/admin/dashboard", texto: "Inicio" },
+  { a: "/admin/reservas", texto: "Reservas" },
+  { a: "/admin/usuarios", texto: "Usuarios" },
+  { a: "/admin/turnos", texto: "Turnos" },
+  { a: "/admin/estadisticas", texto: "Estadísticas", soloDeveloper: true },
+  { a: "/admin/ayuda", texto: "Ayuda" },
+  { a: "/admin/perfil", texto: "Mi perfil" },
+];
+
+// Mismo header que la home, con los links del panel
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const isDeveloper = user?.role === "developer";
 
-  // 🔹 Función para cerrar sesión
   const handleLogout = async () => {
     await logout();
     navigate("/admin/login");
   };
 
-  // 🔹 Función para ir al Home (logo)
-  const goHome = async () => {
-    await logout(); // <- opcional: también cerrar sesión
-    navigate("/"); // <- home público
-  };
-
   return (
-    <header className="header-container">
-      {/* Logo o título */}
-      <div className="header-logo-container" onClick={goHome}>
-        <img src={Logo} alt="Logo cancha" className="logo-header" />
-        {isDeveloper && <span className="role-badge">Developer</span>}
-      </div>
-
-      {/* Menú hamburguesa (móvil) */}
-      <div
-        className="hamburger-menu"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+    <header className="hm-header">
+      <button
+        type="button"
+        className="hm-header__logo"
+        onClick={() => navigate("/")}
+        aria-label="Ir al sitio público"
       >
-        <div className="bar"></div>
-        <div className="bar"></div>
-        <div className="bar"></div>
-      </div>
+        <img src={Logo} alt="" />
+        {isDeveloper && <span className="hm-header__rol">Developer</span>}
+      </button>
 
-      {/* Navegación principal */}
-      <nav className={`header-nav ${isMenuOpen ? "open" : ""}`}>
-        <a href="/admin/dashboard">Inicio</a>
-        <a href="/admin/reservas">Reservas</a>
-        <a href="/admin/usuarios">Usuarios</a>
-        <a href="/admin/turnos">Turnos</a>
-        {isDeveloper && <a href="/admin/estadisticas">Estadísticas</a>}
-        <a href="/admin/ayuda">Ayuda</a>
-        <a href="/admin/perfil">Mi Perfil</a>
+      <button
+        type="button"
+        className="hm-menu-btn"
+        aria-expanded={menuAbierto}
+        aria-controls="hm-nav"
+        aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+        onClick={() => setMenuAbierto((v) => !v)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
 
-        {/* Admin en menú móvil */}
-        <div className="header-admin-container mobile">
-          <button
-            className="admin-button"
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          >
-            Opciones
-          </button>
-          {isDropdownOpen && (
-            <div className="admin-dropdown">
-              <button onClick={handleLogout}>Cerrar sesión</button>
-            </div>
-          )}
-        </div>
-      </nav>
-
-      {/* Admin en escritorio */}
-      <div className="header-admin-container desktop">
-        <button className="admin-button" onClick={handleLogout}>
+      <nav id="hm-nav" className={`hm-nav ${menuAbierto ? "is-open" : ""}`} aria-label="Panel">
+        {links
+          .filter((l) => !l.soloDeveloper || isDeveloper)
+          .map((l) => (
+            <NavLink key={l.a} to={l.a} onClick={() => setMenuAbierto(false)}>
+              {l.texto}
+            </NavLink>
+          ))}
+        <button type="button" className="hm-nav__admin" onClick={handleLogout}>
           Salir
         </button>
-      </div>
+      </nav>
     </header>
   );
 }

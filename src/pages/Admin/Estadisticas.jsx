@@ -3,8 +3,6 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
-import "../../styles/Admin/Estadisticas.css";
-import "../../styles/Admin/GlobalsAdmin.css";
 
 export default function Estadisticas() {
   const { user } = useAuth();
@@ -51,23 +49,23 @@ export default function Estadisticas() {
   ];
 
   return (
-    <div className="estadisticas-container">
-      <div className="general-card">
-        <h2 className="general-title">Estadísticas</h2>
-        <p className="general-description">
+    <div className="pn-pagina">
+      <div className="hm-glass pn-panel">
+        <h1>Estadísticas</h1>
+        <p className="pn-bajada">
           Uso real del sistema: reservas de clientes vs. cargas manuales.
         </p>
 
-        {loading && <p className="estadisticas-loading">Cargando estadísticas...</p>}
-        {error && <p className="estadisticas-error">{error}</p>}
+        {loading && <p>Cargando estadísticas...</p>}
+        {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
 
         {!loading && !error && cards && (
-          <div className="estadisticas-grid">
+          <div className="pn-tarjetas">
             {cards.map((card) => (
-              <div className="estadisticas-stat-card" key={card.label}>
-                <span className="estadisticas-stat-value">{card.value}</span>
-                <span className="estadisticas-stat-label">{card.label}</span>
-                <span className="estadisticas-stat-hint">{card.hint}</span>
+              <div className="pn-tarjeta pn-dato" key={card.label}>
+                <strong>{card.value}</strong>
+                <span>{card.label}</span>
+                <small>{card.hint}</small>
               </div>
             ))}
           </div>

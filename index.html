@@ -1,30 +1,131 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/K-blanca.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#7aa6c7" />
+    <meta name="theme-color" content="#96779d" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="RByDoa42hjeo92bYhTeETQu6HZadw5xv6mfM_-Mrmfo" />
 
-    <title>Kako Padel | Reservá tu turno en Bahía Blanca</title>
-    <meta name="description" content="Reservá tu turno de pádel online en Kako Padel, Bahía Blanca. Consultá canchas disponibles, precios y horarios en tiempo real." />
-    <meta name="keywords" content="padel bahia blanca, turnos padel, reserva padel, kako padel, cancha padel bahia blanca" />
+    <!-- SEO básico -->
+    <title>Kako Padel | Cancha de pádel techada en Bahía Blanca · Reservá online</title>
+    <meta name="description" content="Cancha de pádel techada en Bahía Blanca, en Tarapacá 1845. Reservá tu turno online y pagá la seña con Mercado Pago. Abierto todos los días de 13:00 a 23:30." />
+    <meta name="keywords" content="padel bahia blanca, pádel en Bahía Blanca, canchas de padel bahia blanca, cancha de padel techada bahia blanca, padel indoor bahia blanca, alquiler de cancha de padel, turnos de padel bahia blanca, reservar cancha de padel online, kako padel" />
     <meta name="author" content="Kako Padel" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://kakopadel.vercel.app/" />
 
-    <!-- Open Graph (para cuando compartís el link en WhatsApp, Instagram, etc) -->
-    <meta property="og:title" content="Kako Padel | Reservá tu turno en Bahía Blanca" />
-    <meta property="og:description" content="Reservá tu turno de pádel online en Kako Padel, Bahía Blanca." />
-    <meta property="og:url" content="https://kakopadel.vercel.app/" />
+    <!-- Ubicación -->
+    <meta name="geo.region" content="AR-B" />
+    <meta name="geo.placename" content="Bahía Blanca" />
+    <meta name="geo.position" content="-38.75328;-62.26509" />
+    <meta name="ICBM" content="-38.75328, -62.26509" />
+
+    <!-- Open Graph (al compartir el link en WhatsApp, Instagram, Facebook) -->
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://kakopadel.vercel.app/K-blanca.png" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Kako Padel" />
+    <meta property="og:title" content="Kako Padel | Cancha de pádel techada en Bahía Blanca" />
+    <meta property="og:description" content="Reservá tu turno de pádel online en Tarapacá 1845, Bahía Blanca. Abierto todos los días de 13:00 a 23:30." />
+    <meta property="og:url" content="https://kakopadel.vercel.app/" />
+    <meta property="og:image" content="https://kakopadel.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cancha de pádel techada de Kako Padel en Bahía Blanca" />
 
-    <!-- Google Identity Services: boton "Iniciar sesion con Google" para clientes -->
-    <script src="https://accounts.google.com/gsi/client" async></script>
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kako Padel | Cancha de pádel techada en Bahía Blanca" />
+    <meta name="twitter:description" content="Reservá tu turno de pádel online en Tarapacá 1845, Bahía Blanca." />
+    <meta name="twitter:image" content="https://kakopadel.vercel.app/og-image.jpg" />
+
+    <!-- Datos estructurados: negocio local (los leen Google y los asistentes de IA) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["SportsActivityLocation", "LocalBusiness"],
+            "@id": "https://kakopadel.vercel.app/#club",
+            "name": "Kako Padel",
+            "description": "Cancha de pádel techada en Bahía Blanca. Reserva de turnos online con seña por Mercado Pago. Cuenta con vestuario y cantina.",
+            "url": "https://kakopadel.vercel.app/",
+            "image": "https://kakopadel.vercel.app/og-image.jpg",
+            "logo": "https://kakopadel.vercel.app/pwa-512x512.png",
+            "telephone": "+54 9 291 502-4986",
+            "sport": "Pádel",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Tarapacá 1845",
+              "addressLocality": "Bahía Blanca",
+              "addressRegion": "Buenos Aires",
+              "postalCode": "B8000",
+              "addressCountry": "AR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -38.75328,
+              "longitude": -62.26509
+            },
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Tarapac%C3%A1%201845%2C%20Bah%C3%ADa%20Blanca",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "13:00",
+                "closes": "23:30"
+              }
+            ],
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Cancha de pádel techada", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Vestuario", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Cantina", "value": true }
+            ],
+            "paymentAccepted": "Efectivo, Transferencia bancaria, Mercado Pago",
+            "currenciesAccepted": "ARS",
+            "areaServed": { "@type": "City", "name": "Bahía Blanca" },
+            "sameAs": ["https://www.instagram.com/kakopadel"],
+            "potentialAction": {
+              "@type": "ReserveAction",
+              "target": "https://kakopadel.vercel.app/#turnos",
+              "name": "Reservar turno de pádel"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kakopadel.vercel.app/#web",
+            "url": "https://kakopadel.vercel.app/",
+            "name": "Kako Padel",
+            "inLanguage": "es-AR",
+            "publisher": { "@id": "https://kakopadel.vercel.app/#club" }
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="%VITE_API_URL%" crossorigin />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Se ve mientras baja el codigo; React lo reemplaza al arrancar -->
+    <div id="root">
+      <div style="min-height:100vh;display:grid;place-items:center;background:#96779d;color:#fff;font:800 28px system-ui,sans-serif">Kako Padel</div>
+    </div>
+    <!-- Contenido de respaldo para buscadores y bots que no ejecutan JavaScript -->
+    <noscript>
+      <h1>Kako Padel: cancha de pádel techada en Bahía Blanca</h1>
+      <p>
+        Kako Padel es una cancha de pádel techada en Tarapacá 1845, Bahía Blanca, Buenos Aires.
+        Abre todos los días de 13:00 a 23:30. Los turnos se reservan online en
+        https://kakopadel.vercel.app y la seña se paga con Mercado Pago; el saldo se abona en el club,
+        en efectivo o por transferencia.
+      </p>
+      <p>Servicios: cancha interior techada, vestuario y cantina con mesa de pool y ping pong.</p>
+      <p>
+        Contacto: WhatsApp +54 9 291 502-4986 · Instagram
+        <a href="https://www.instagram.com/kakopadel">@kakopadel</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

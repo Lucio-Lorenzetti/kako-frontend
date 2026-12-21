@@ -2,23 +2,29 @@ import { useEffect, useRef, useState } from "react";
 import api from "../../api/api";
 import "../../styles/Auth/GoogleLoginButton.css";
 
-// Espera a que el script de Google Identity Services (cargado en index.html) este listo,
-// ya que se carga con "async" y puede no estar disponible todavia al montar el componente.
-function esperarGoogleIdentity(callback, maxEsperaMs = 5000) {
-  const intervaloMs = 100;
-  let esperado = 0;
+// Carga el script de Google Identity Services recien cuando hace falta el boton,
+// asi las paginas que no lo usan (como la home) no lo descargan.
+function cargarGoogleIdentity(callback) {
+  if (window.google?.accounts?.id) {
+    callback();
+    return;
+  }
 
-  const interval = setInterval(() => {
-    if (window.google?.accounts?.id) {
-      clearInterval(interval);
-      callback();
-    } else if ((esperado += intervaloMs) >= maxEsperaMs) {
-      clearInterval(interval);
+  const src = "https://accounts.google.com/gsi/client";
+  let script = document.querySelector(`script[src="${src}"]`);
+  if (!script) {
+    script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onerror = () => {
       console.warn("Google Identity Services no se pudo cargar.");
-    }
-  }, intervaloMs);
+      script.remove();
+    };
+    document.head.appendChild(script);
+  }
 
-  return () => clearInterval(interval);
+  script.addEventListener("load", callback);
+  return () => script.removeEventListener("load", callback);
 }
 
 // Logo oficial de Google ("G" a 4 colores) para el boton placeholder.
@@ -66,7 +72,7 @@ export default function GoogleLoginButton({ onSuccess, onError }) {
       }
     };
 
-    return esperarGoogleIdentity(() => {
+    return cargarGoogleIdentity(() => {
       window.google.accounts.id.initialize({
         client_id: clientId,
         callback: handleCredentialResponse,

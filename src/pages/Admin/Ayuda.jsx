@@ -1,5 +1,3 @@
-import "../../styles/Admin/Ayuda.css";
-import "../../styles/Admin/GlobalsAdmin.css";
 
 const secciones = [
   {
@@ -48,16 +46,16 @@ const secciones = [
 
 const Ayuda = () => {
   return (
-    <div className="ayuda-container">
-      <div className="general-card">
-        <h2 className="general-title">Ayuda para administradores</h2>
-        <p className="general-description">
+    <div className="pn-pagina">
+      <div className="hm-glass pn-panel">
+        <h1>Ayuda para administradores</h1>
+        <p className="pn-bajada">
           Un resumen de todo lo que podés hacer desde el panel.
         </p>
-        <div className="ayuda-secciones">
+        <div className="pn-tarjetas">
           {secciones.map((s) => (
-            <div key={s.titulo} className="ayuda-card">
-              <h3>{s.titulo}</h3>
+            <div key={s.titulo} className="pn-tarjeta">
+              <h2>{s.titulo}</h2>
               <ul>
                 {s.items.map((item, i) => (
                   <li key={i}>{item}</li>
