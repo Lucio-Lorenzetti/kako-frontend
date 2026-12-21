@@ -9,12 +9,12 @@ const INSTAGRAM_URL =
   "https://www.instagram.com/kakopadel?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D";
 
 // Datos del desarrollador. Un enlace vacío se muestra como "próximamente".
-// TODO: completar LinkedIn, WhatsApp y portfolio.
+// TODO: completar portfolio.
 const DEV_LINKS = [
-  { label: "LinkedIn", url: "", icon: <FaLinkedin aria-hidden="true" /> },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/lucio-lorenzetti", icon: <FaLinkedin aria-hidden="true" /> },
   { label: "Portfolio", url: "", icon: <FaGlobe aria-hidden="true" /> },
   { label: "lorenzettilucioadriel@gmail.com", url: "mailto:lorenzettilucioadriel@gmail.com", icon: <FaEnvelope aria-hidden="true" /> },
-  { label: "WhatsApp", url: "", icon: <FaWhatsapp aria-hidden="true" /> },
+  { label: "WhatsApp", url: "https://wa.me/5492914275725", icon: <FaWhatsapp aria-hidden="true" /> },
 ];
 
 const CopyRight = () => {
