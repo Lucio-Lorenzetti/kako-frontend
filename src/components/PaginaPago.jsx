@@ -8,12 +8,10 @@ import FondoMovil from "../assets/web/hero-movil.webp";
 export default function PaginaPago({ titulo, texto, children }) {
   return (
     <Pagina fondo={Fondo} fondoMovil={FondoMovil} header={false}>
-      <div className="pg-panel--centrado">
-        <img src={Logo} alt="Kako Padel" className="pg-logo" />
-        <h1>{titulo}</h1>
-        <p className="pg-texto">{texto}</p>
-        {children}
-      </div>
+      <img src={Logo} alt="Kako Padel" className="pg-logo" />
+      <h1>{titulo}</h1>
+      <p className="pg-texto">{texto}</p>
+      {children}
     </Pagina>
   );
 }

@@ -4,6 +4,7 @@ import "../../styles/User/Home.css";
 import Fondo from "../../assets/web/servicios.webp";
 import FondoMovil from "../../assets/web/servicios-movil.webp";
 import FondoSeccion from "./FondoSeccion";
+import { aparecer } from "../../utils/aparecer";
 import Interior from "../../assets/web/cancha-interior.webp";
 import Vestuario from "../../assets/web/vestuario.webp";
 import Cantina from "../../assets/web/cantina.webp";
@@ -106,9 +107,10 @@ const Servicios = () => {
           {servicios.map((s, i) => (
             <article
               key={s.nombre}
+              ref={aparecer}
               data-servicio={i}
               className={`hm-card hm-card--slot${orden.indexOf(i)}`}
-              style={{ viewTransitionName: `hm-servicio-${i}` }}
+              style={{ viewTransitionName: `hm-servicio-${i}`, "--i": i }}
             >
               <img src={s.imagen} alt={s.alt} loading="lazy" decoding="async" className="hm-card__img" />
               <div className="hm-glass hm-card__info">

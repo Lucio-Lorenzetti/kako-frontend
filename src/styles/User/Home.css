@@ -367,6 +367,24 @@
     hm-golpe 1s 2.7s;
 }
 
+/* Repetición, cada tanto: el logo queda en su lugar, el color se retira y deja ver
+   la foto, vuelve a llenar las letras y el muñequito pega de nuevo */
+.hm-hero .hm-marca--repite * {
+  animation: none;
+}
+
+.hm-hero .hm-marca--repite .hm-forma__foto {
+  animation: hm-foto-corre 4s linear;
+}
+
+.hm-hero .hm-marca--repite .hm-forma__color {
+  animation: hm-color-repite 2.6s calc(var(--i) * 50ms) var(--hm-entrada-salida);
+}
+
+.hm-hero .hm-marca--repite .hm-marca__brazo {
+  animation: hm-golpe 1s 3s;
+}
+
 .hm-hero__panel {
   flex: 0 0 clamp(340px, 30vw, 540px);
   padding: clamp(24px, 3vw, 40px);
@@ -430,6 +448,14 @@
 
 @keyframes hm-color-llena {
   from { transform: translateY(103%); }
+}
+
+/* El salto de arriba hacia abajo no se ve: pasa fuera de la letra */
+@keyframes hm-color-repite {
+  0% { transform: none; }
+  30%, 65% { transform: translateY(-103%); }
+  65.01% { transform: translateY(103%); }
+  100% { transform: none; }
 }
 
 @keyframes hm-aparece {
@@ -563,6 +589,38 @@
   cursor: not-allowed;
 }
 
+.hm-slot:enabled {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Brillo que cruza la grilla cada tanto, por detrás de la hora */
+.hm-slot:enabled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: var(--hm-blanco);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Próximo turno libre: anillo violeta fijo, que late cada tanto */
+.hm-slot--proximo {
+  box-shadow: 0 0 0 3px var(--hm-violeta);
+}
+
+.hm-slot--proximo::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--hm-violeta);
+  border-radius: 13px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hm-slot--nada {
   display: grid;
   place-items: center;
@@ -598,6 +656,7 @@
 
 .hm-leyenda .libre::before { background: var(--hm-celeste); }
 .hm-leyenda .ocupado::before { background: #e9e9e9; }
+.hm-leyenda .proximo::before { background: var(--hm-celeste); box-shadow: 0 0 0 2px var(--hm-violeta); }
 
 .hm-empty {
   padding: 22px;
@@ -780,6 +839,7 @@
 }
 
 .hm-paso__num {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -791,6 +851,15 @@
   color: var(--hm-blanco);
   font-weight: 800;
   font-size: 17px;
+}
+
+.hm-paso__num::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--hm-violeta);
+  border-radius: 50%;
+  opacity: 0;
 }
 
 .hm-paso h3 {
@@ -971,6 +1040,7 @@
   /* Celular: títulos y contacto centrados, botones a todo el ancho */
   .hm-titulo,
   .hm-titulo .hm-section__lead,
+  .hm-turnos__head,
   .hm-contacto__panel {
     text-align: center;
   }
@@ -978,6 +1048,12 @@
   .hm-titulo {
     flex-direction: column;
     align-items: center;
+  }
+
+  .hm-turnos__head,
+  .hm-chips,
+  .hm-leyenda {
+    justify-content: center;
   }
 
   .hm-contacto__cta {
@@ -1057,6 +1133,118 @@
   .hm-hero__actions .hm-btn {
     flex: 1 1 100%;
   }
+}
+
+/* ---------- Entradas al llegar a cada sección (utils/aparecer.js) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-fila:not([data-visto]),
+  .hm-card:not([data-visto]),
+  .hm-paso:not([data-visto]) {
+    opacity: 0;
+  }
+
+  /* Turnos: los horarios se encienden en cascada, de arriba a la izquierda a abajo a la derecha */
+  .hm-fila[data-visto] {
+    animation: hm-aparece 0.3s calc(var(--fila) * var(--hm-paso-fila, 50ms)) ease backwards;
+  }
+
+  .hm-fila[data-visto] .hm-slot {
+    animation: hm-slot-prende 0.45s
+      calc(120ms + var(--fila) * var(--hm-paso-fila, 50ms) + var(--col, 0) * 40ms)
+      cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .hm-fila[data-visto] .hm-slot--proximo::after {
+    animation: hm-late 12s 1.2s infinite;
+  }
+
+  /* Cada 12 s un brillo cruza los horarios libres en diagonal y vuelve a latir el próximo */
+  .hm-fila[data-visto] .hm-slot:enabled::before {
+    animation: hm-brillo 12s calc(3s + (var(--fila) + var(--col)) * 110ms) ease infinite;
+  }
+
+  /* Servicios: las tarjetas entran de a una y las fotos quedan en paneo lento */
+  .hm-card[data-visto] {
+    animation: hm-card-entra 0.8s calc(var(--i) * var(--hm-paso-card, 130ms))
+      cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .hm-card__img {
+    animation: hm-paneo 14s ease-in-out infinite alternate;
+  }
+
+  .hm-card:nth-child(2) .hm-card__img {
+    animation-duration: 17s;
+    animation-direction: alternate-reverse;
+  }
+}
+
+/* Cómo reservar: los pasos entran en orden, y cada 10 s una ola los recorre del 1 al 5:
+   la tarjeta sube y su número crece con un latido */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-paso[data-visto] {
+    --hm-turno-ola: calc(2.5s + var(--i) * 450ms);
+    animation:
+      hm-card-entra 0.7s calc(var(--i) * var(--hm-paso-card, 130ms)) cubic-bezier(0.23, 1, 0.32, 1) backwards,
+      hm-paso-sube 10s var(--hm-turno-ola) infinite;
+  }
+
+  .hm-paso[data-visto] .hm-paso__num {
+    animation: hm-num-crece 10s var(--hm-turno-ola) infinite;
+  }
+
+  .hm-paso[data-visto] .hm-paso__num::after {
+    animation: hm-recorre 10s var(--hm-turno-ola) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  }
+}
+
+/* En celular cada fila y tarjeta aparece al llegar a ella: sin demora extra */
+@media (max-width: 860px) {
+  .hm-filas { --hm-paso-fila: 0ms; }
+  .hm-cards,
+  .hm-pasos { --hm-paso-card: 0ms; }
+}
+
+@keyframes hm-slot-prende {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+/* Dos latidos y pausa */
+@keyframes hm-late {
+  0%, 14% { opacity: 0.9; transform: none; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+  13%, 27%, 100% { opacity: 0; transform: scale(1.22, 1.45); }
+}
+
+/* Cada vuelta: el movimiento pasa al principio y el resto es pausa */
+@keyframes hm-paso-sube {
+  0%, 11%, 100% { transform: none; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+  4.5% { transform: translateY(-14px); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+}
+
+@keyframes hm-num-crece {
+  0%, 11%, 100% { transform: none; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+  4.5% { transform: scale(1.3); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+}
+
+@keyframes hm-recorre {
+  0%, 3% { opacity: 0; transform: none; }
+  4% { opacity: 1; transform: none; }
+  14%, 100% { opacity: 0; transform: scale(2.1); }
+}
+
+@keyframes hm-brillo {
+  0%, 9%, 100% { opacity: 0; }
+  3% { opacity: 0.6; }
+}
+
+@keyframes hm-card-entra {
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
+}
+
+@keyframes hm-paneo {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.13) translate(-2%, 1.5%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

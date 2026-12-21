@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import k1 from "../../assets/logo/k1.webp";
 import a1 from "../../assets/logo/a1.webp";
 import k2 from "../../assets/logo/k2.webp";
@@ -43,12 +43,14 @@ const LETRAS = [
 
 const CAPAS = [...LETRAS.flatMap((x) => x.formas.map((f) => f.img)), figura, brazo];
 const ESPERA_MS = 2000;
+const REPETIR_MS = 60000; // cada un minuto
+const DURA_REPETICION_MS = 4500; // un poco más que la animación "repite" del CSS
 
 const cargar = (src) => {
   const img = new Image();
   img.fetchPriority = "high"; // antes que las fotos de las secciones de abajo
   img.src = src;
-  return img.decode().catch(() => {});
+  return img.decode().then(() => true, () => false);
 };
 
 const pct = (n) => `${n * 100}%`;
@@ -68,8 +70,11 @@ const posicionFoto = ([x, y, w, h]) => ({
 });
 
 const LogoAnimado = () => {
-  // "espera" (oculto) -> "anima", o "quieta" si la conexión es lenta
+  // "espera" (oculto) -> "anima", o "quieta" si la conexión es lenta.
+  // Después, cada un minuto: "repite" -> "quieta"
   const [estado, setEstado] = useState("espera");
+  const marca = useRef(null);
+  const fotoLista = useRef(false);
 
   // Solo se anima si todo cargó a tiempo. Si no, el logo aparece completo y quieto
   // en cuanto están sus capas, para que nunca se vea armado a medias.
@@ -78,15 +83,32 @@ const LogoAnimado = () => {
     const pasar = (nuevo) => montado && setEstado((e) => (e === "espera" ? nuevo : e));
     const capas = Promise.all(CAPAS.map(cargar));
     const limite = setTimeout(() => capas.then(() => pasar("quieta")), ESPERA_MS);
-    Promise.all([capas, cargar(sombra), cargar(foto)]).then(() => pasar("anima"));
+    const cargaFoto = cargar(foto).then((ok) => (fotoLista.current = ok));
+    Promise.all([capas, cargar(sombra), cargaFoto]).then(() => pasar("anima"));
     return () => {
       montado = false;
       clearTimeout(limite);
     };
   }, []);
 
+  // Se repite solo si alguien lo está viendo. Sin la foto, las letras quedarían vacías
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let fin;
+    const id = setInterval(() => {
+      const { top, bottom } = marca.current.getBoundingClientRect();
+      if (document.hidden || !fotoLista.current || bottom < 0 || top > window.innerHeight) return;
+      setEstado("repite");
+      fin = setTimeout(() => setEstado("quieta"), DURA_REPETICION_MS);
+    }, REPETIR_MS);
+    return () => {
+      clearInterval(id);
+      clearTimeout(fin);
+    };
+  }, []);
+
   return (
-    <div className={`hm-hero__marca hm-marca--${estado}`} role="img" aria-label="Kako Padel">
+    <div ref={marca} className={`hm-hero__marca hm-marca--${estado}`} role="img" aria-label="Kako Padel">
       <img src={sombra} alt="" fetchPriority="high" className="hm-marca__sombra" />
       {LETRAS.map(({ id, caja, formas, celeste }, i) => (
         <span key={id} className="hm-letra" style={{ ...posicion(caja), "--i": i }}>

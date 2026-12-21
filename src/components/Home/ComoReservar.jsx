@@ -2,6 +2,7 @@ import "../../styles/User/Home.css";
 import Fondo from "../../assets/web/pasos.webp";
 import FondoMovil from "../../assets/web/pasos-movil.webp";
 import FondoSeccion from "./FondoSeccion";
+import { aparecer } from "../../utils/aparecer";
 
 const pasos = [
   {
@@ -40,7 +41,7 @@ const ComoReservar = () => {
         </div>
         <ol className="hm-pasos">
           {pasos.map((p, i) => (
-            <li key={p.titulo} className="hm-glass hm-paso">
+            <li key={p.titulo} ref={aparecer} className="hm-glass hm-paso" style={{ "--i": i }}>
               <span className="hm-paso__num" aria-hidden="true">{i + 1}</span>
               <h3>{p.titulo}</h3>
               <p>{p.descripcion}</p>

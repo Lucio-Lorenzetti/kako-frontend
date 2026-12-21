@@ -5,6 +5,7 @@ import { useAuth } from "../../context/AuthContext";
 import Fondo from "../../assets/web/turnos.webp";
 import FondoMovil from "../../assets/web/turnos-movil.webp";
 import FondoSeccion from "./FondoSeccion";
+import { aparecer } from "../../utils/aparecer";
 import "../../styles/User/Home.css";
 
 // Hoy la reserva online es solo para la cancha interior.
@@ -100,6 +101,13 @@ const Reservas = () => {
   // Columnas: todos los horarios de la semana, así quedan alineados entre días.
   const horas = [...horasSet].sort();
 
+  const estaLibre = (t) => t.estado === "disponible" && !t.retenido;
+
+  // El primer turno libre que todavía no empezó: se marca en la grilla
+  const proximoLibre = dias
+    .flatMap((fecha) => horas.map((hora) => ({ t: turnosPorDia[fecha]?.[hora], inicio: `${fecha}T${hora}:00` })))
+    .find(({ t, inicio }) => t && estaLibre(t) && new Date(inicio) > hoy)?.t;
+
   const etiquetaDia = (fecha) => {
     const d = new Date(`${fecha}T00:00:00`);
     return {
@@ -133,11 +141,11 @@ const Reservas = () => {
             "--hm-cols-movil": Math.ceil((horas.length + 1) / 2),
           }}
         >
-          {dias.map((fecha) => {
+          {dias.map((fecha, fila) => {
             const e = etiquetaDia(fecha);
             const delDia = turnosPorDia[fecha];
             return (
-              <div key={fecha} className="hm-fila">
+              <div key={fecha} ref={aparecer} className="hm-fila" style={{ "--fila": fila }}>
                 <div className="hm-fila__dia">
                   <small>{e.semana}</small>
                   <strong>{e.numero}</strong>
@@ -146,7 +154,7 @@ const Reservas = () => {
                   <p className="hm-fila__vacia">Sin turnos cargados para este día.</p>
                 ) : (
                   <div className="hm-slots">
-                    {horas.map((hora) => {
+                    {horas.map((hora, col) => {
                       const t = delDia[hora];
                       if (!t) {
                         return (
@@ -155,12 +163,13 @@ const Reservas = () => {
                           </span>
                         );
                       }
-                      const libre = t.estado === "disponible" && !t.retenido;
+                      const libre = estaLibre(t);
                       return (
                         <button
                           key={t.id}
                           type="button"
-                          className="hm-slot"
+                          className={`hm-slot${t === proximoLibre ? " hm-slot--proximo" : ""}`}
+                          style={{ "--col": col }}
                           disabled={!libre}
                           title={t.retenido ? "Otra persona lo está pagando" : undefined}
                           aria-label={`${libre ? "Reservar" : "No disponible"} el ${e.semana} ${e.numero} a las ${hora}`}
@@ -180,6 +189,7 @@ const Reservas = () => {
         <div className="hm-leyenda" aria-hidden="true">
           <span className="libre">Libre</span>
           <span className="ocupado">Ocupado</span>
+          {proximoLibre && <span className="proximo">Próximo libre</span>}
         </div>
       </>
     );

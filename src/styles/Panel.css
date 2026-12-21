@@ -32,6 +32,12 @@
   background: rgba(255, 255, 255, 0.6);
 }
 
+.pn-panel > h1,
+.pn-panel > h2,
+.pn-panel > p {
+  text-align: center;
+}
+
 .pn-panel h1,
 .pn-panel h2 {
   margin: 0 0 6px;
@@ -51,6 +57,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
+  justify-content: center;
   gap: 14px;
   margin-bottom: 16px;
 }
@@ -62,7 +69,6 @@
   align-items: center;
   gap: 10px;
   min-height: 46px;
-  margin-left: auto;
   font-weight: 700;
 }
 
@@ -175,12 +181,11 @@ small.pn-ajustado { display: block; font-size: 12px; font-weight: 700; }
 .pn-tarjeta ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
 .pn-tarjeta li + li { margin-top: 6px; }
 
-.pn-dato { display: flex; flex-direction: column; gap: 4px; }
+.pn-dato { display: flex; flex-direction: column; gap: 4px; text-align: center; }
 .pn-dato strong { font-size: 2.6rem; line-height: 1; font-weight: 800; }
 .pn-dato span { font-weight: 700; }
 .pn-dato small { font-size: 14px; }
 
 @media (max-width: 860px) {
   .pn-filtros .hm-campo { flex: 1 1 140px; }
-  .pn-paginas { margin: 0 auto; }
 }
