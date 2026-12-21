@@ -1,53 +1,52 @@
-import "../../styles/User/ComoReservar.css";
+import "../../styles/User/Home.css";
+import Fondo from "../../assets/web/pasos.webp";
+import FondoMovil from "../../assets/web/pasos-movil.webp";
+import FondoSeccion from "./FondoSeccion";
 
 const pasos = [
   {
-    numero: 1,
     titulo: "Elegí el día y el horario",
-    descripcion:
-      "Bajá hasta \"Reservá tu turno\" y tocá un horario disponible de la cancha interior.",
+    descripcion: "Tocá un horario libre en la sección Turnos.",
   },
   {
-    numero: 2,
     titulo: "Iniciá sesión o registrate",
-    descripcion:
-      "Si todavía no tenés cuenta, te vamos a pedir que te registres. Es rápido y solo hace falta una vez.",
+    descripcion: "Si todavía no tenés cuenta, registrate. Es rápido y solo hace falta una vez.",
   },
   {
-    numero: 3,
-    titulo: "Completá los datos de la reserva",
-    descripcion:
-      "Tu número de WhatsApp, cantidad de jugadores, si necesitás que te prestemos paletas y si buscás pareja de juego.",
+    titulo: "Cargá tu WhatsApp",
+    descripcion: "Ingresá tu número de 10 dígitos para que podamos ubicarte.",
   },
   {
-    numero: 4,
     titulo: "Pagá la seña",
-    descripcion:
-      "Confirmá el horario abonando la seña con Mercado Pago.",
+    descripcion: "Pagala con Mercado Pago. Es una seña por turno; el resto se abona en el club.",
   },
   {
-    numero: 5,
-    titulo: "Confirmá por WhatsApp",
-    descripcion:
-      "Con el pago acreditado, tocá el botón para enviarnos el resumen de tu reserva por WhatsApp y listo, tu turno queda confirmado.",
+    titulo: "Enviá la reserva por WhatsApp",
+    descripcion: "Al terminar el pago, mandanos la reserva por WhatsApp para confirmar tu turno.",
   },
 ];
 
 const ComoReservar = () => {
   return (
-    <section id="como-reservar" className="como-reservar-section">
-      <h1>¿Cómo reservo mi turno?</h1>
-      <p className="como-reservar-subtitulo">
-        Todo el proceso, de principio a fin, en 5 pasos.
-      </p>
-      <div className="pasos-container">
-        {pasos.map((p) => (
-          <div key={p.numero} className="paso-card">
-            <span className="paso-numero">{p.numero}</span>
-            <h3>{p.titulo}</h3>
-            <p>{p.descripcion}</p>
+    <section id="como-reservar" className="hm-screen" aria-labelledby="hm-pasos-titulo">
+      <FondoSeccion src={Fondo} srcMovil={FondoMovil} />
+      <div className="hm-section__inner">
+        <div className="hm-glass hm-titulo">
+          <div>
+            <p className="hm-eyebrow">Paso a paso</p>
+            <h2 id="hm-pasos-titulo">Cómo reservar</h2>
           </div>
-        ))}
+          <p className="hm-section__lead">Cinco pasos, de principio a fin.</p>
+        </div>
+        <ol className="hm-pasos">
+          {pasos.map((p, i) => (
+            <li key={p.titulo} className="hm-glass hm-paso">
+              <span className="hm-paso__num" aria-hidden="true">{i + 1}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.descripcion}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

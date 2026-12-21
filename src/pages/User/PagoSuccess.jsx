@@ -1,10 +1,8 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../../api/api";
 import { parseFechaLocal } from "../../utils/fechas";
-import "../../styles/User/Pagos.css";
-import Logo from "../../assets/Logo-Color.png";
-import CopyRight from "../../components/Home/CopyRight";
+import PaginaPago from "../../components/PaginaPago";
 
 const WHATSAPP_PHONE = "5492915024986";
 const INTENTOS_MAX = 10;
@@ -24,7 +22,6 @@ function mapReservaBackend(data) {
 }
 
 export default function PagoSuccess() {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const paymentId = searchParams.get("payment_id") || searchParams.get("collection_id");
 
@@ -73,18 +70,7 @@ export default function PagoSuccess() {
   }, [paymentId]);
 
   if (estado === "verificando") {
-    return (
-      <>
-        <section className="pagos-section">
-          <div className="overlay-pagos">
-            <img src={Logo} alt="Logo cancha" className="logo" />
-            <h1 className="pagoExitoso">Verificando tu pago…</h1>
-            <h3 className="subtitulo-pago">Esto puede tardar unos segundos.</h3>
-          </div>
-        </section>
-        <CopyRight />
-      </>
-    );
+    return <PaginaPago titulo="Verificando tu pago…" texto="Esto puede tardar unos segundos." />;
   }
 
   const message = reserva
@@ -107,54 +93,34 @@ Hola! Hice un pago por una reserva y todavía no me figura confirmado.${paymentI
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
+  const textoSinConfirmar = `Todavía no recibimos la confirmación de Mercado Pago. ${
+    paymentId
+      ? `Si ya pagaste, escribinos por WhatsApp con este número de operación: ${paymentId}.`
+      : "Si ya pagaste, escribinos por WhatsApp y lo revisamos."
+  }`;
+
   return (
-    <>
-    <section className="pagos-section">
-      <div className="overlay-pagos">
-        <img src={Logo} alt="Logo cancha" className="logo" />
-
-        {reserva ? (
-          <>
-            <h1 className="pagoExitoso">¡Pago recibido!</h1>
-            <h3 className="subtitulo-pago">
-              Último paso: enviá la reserva por WhatsApp para confirmar el turno.
-            </h3>
-          </>
-        ) : (
-          <>
-            <h1 className="pagoExitoso">Todavía no confirmamos tu pago</h1>
-            <h3 className="subtitulo-pago">
-              Todavía no recibimos la confirmación de Mercado Pago.
-              {paymentId
-                ? ` Si ya pagaste, escribinos por WhatsApp con este número de operación: ${paymentId}.`
-                : " Si ya pagaste, escribinos por WhatsApp y lo revisamos."}
-            </h3>
-          </>
-        )}
-
-        <div className="pagos-box">
-          {!wpEnviado ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-general btn-wp"
-              onClick={() => setWpEnviado(true)}
-            >
-              {reserva ? "Enviar reserva por WhatsApp" : "Escribir por WhatsApp"}
-            </a>
-          ) : (
-            <button
-              className="btn-general btn-volver"
-              onClick={() => navigate("/")}
-            >
-              Volver al inicio
-            </button>
-          )}
-        </div>
-      </div>
-    </section>
-    <CopyRight />
-    </>
+    <PaginaPago
+      titulo={reserva ? "¡Pago recibido!" : "Todavía no confirmamos tu pago"}
+      texto={
+        reserva
+          ? "Último paso: enviá la reserva por WhatsApp para confirmar el turno."
+          : textoSinConfirmar
+      }
+    >
+      {!wpEnviado ? (
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hm-btn hm-btn--wa hm-btn--ancho"
+          onClick={() => setWpEnviado(true)}
+        >
+          {reserva ? "Enviar reserva por WhatsApp" : "Escribir por WhatsApp"}
+        </a>
+      ) : (
+        <Link to="/" className="hm-btn hm-btn--primary hm-btn--ancho">Volver al inicio</Link>
+      )}
+    </PaginaPago>
   );
 }

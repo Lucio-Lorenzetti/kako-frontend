@@ -12,8 +12,8 @@ export default defineConfig({
       manifest: {
         name: 'Kako Padel',
         short_name: 'Kako Padel',
-        description: 'Reservá tu turno de pádel online en Kako Padel, Bahía Blanca.',
-        lang: 'es',
+        description: 'Cancha de pádel techada en Bahía Blanca. Reservá tu turno online en Kako Padel.',
+        lang: 'es-AR',
         start_url: '/',
         display: 'standalone',
         background_color: '#7aa6c7',

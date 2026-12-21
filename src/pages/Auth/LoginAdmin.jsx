@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
-import Header from "../../components/Auth/Header";
+import Pagina from "../../components/Pagina";
 import GoogleLoginButton from "../../components/Auth/GoogleLoginButton";
-import "../../styles/Auth.css";
+import Fondo from "../../assets/web/turnos.webp";
+import FondoMovil from "../../assets/web/turnos-movil.webp";
 
 export default function LoginAdmin() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ export default function LoginAdmin() {
     if (token && (user.role === "admin" || user.role === "developer")) {
       login(token, user);
       localStorage.setItem("userName", user.name);
-      navigate("/admin");
+      navigate("/admin/dashboard");
     } else {
       setError("No tienes permisos de administrador para acceder aquí.");
     }
@@ -52,38 +53,37 @@ export default function LoginAdmin() {
   };
 
   return (
-    <>
-      <Header />
-      <section className="auth-container">
-        <div className="auth-card">
-          <h1>Ingreso Administrador</h1>
+    <Pagina fondo={Fondo} fondoMovil={FondoMovil}>
+      <h1>Ingreso administrador</h1>
 
-          <div className="google-login-container">
-            <GoogleLoginButton onSuccess={handleGoogleSuccess} onError={setError} />
-          </div>
+      <GoogleLoginButton onSuccess={handleGoogleSuccess} onError={setError} />
 
-          <div className="auth-divider">o con tu email</div>
+      <div className="pg-divisor">o con tu email</div>
 
-          <form onSubmit={handleLogin}>
-            <input
-              type="email"
-              placeholder="Correo electrónico"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <input
-              type="password"
-              placeholder="Contraseña"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <button type="submit">Ingresar</button>
-          </form>
-          {error && <p className="error">{error}</p>}
-        </div>
-      </section>
-    </>
+      <form className="pg-form" onSubmit={handleLogin}>
+        <label className="hm-campo">
+          Correo electrónico
+          <input
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </label>
+        <label className="hm-campo">
+          Contraseña
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </label>
+        <button type="submit" className="hm-btn hm-btn--primary hm-btn--ancho">Ingresar</button>
+      </form>
+      {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
+    </Pagina>
   );
 }

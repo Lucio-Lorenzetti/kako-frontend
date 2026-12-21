@@ -1,27 +1,32 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import "./styles/orden";
 import ScrollToTop from "./components/ScrollToTop";
 import RutaPrivada from "./components/RutaPrivada";
 import { AuthProvider } from "./context/AuthContext";
 import Home from "./pages/User/Home";
-import Login from "./pages/Auth/Login";
-import Register from "./pages/Auth/Register";
-import ConfirmarReserva from "./pages/User/ConfirmarReserva";
-import Perfil from "./pages/User/Perfil";
+import Splash from "./components/Splash";
 
-import LoginAdmin from "./pages/Auth/LoginAdmin";
-import AdminLayout from "./components/Admin/AdminLayout";
-import Dashboard from "./pages/Admin/Dashboard";
-import Reservas from "./pages/Admin/Reservas";
-import Usuarios from "./pages/Admin/Usuarios";
-import Turnos from "./pages/Admin/Turnos";
-import Ayuda from "./pages/Admin/Ayuda";
-import PerfilAdmin from "./pages/Admin/Perfil";
-import Estadisticas from "./pages/Admin/Estadisticas";
+// La home va en el paquete principal; el resto se baja recien al entrar a cada pagina
+const panel = (nombre) => lazy(() => import("./pages/Admin").then((m) => ({ default: m[nombre] })));
 
-import PagoSuccess from "./pages/User/PagoSuccess";
-import PagoFailure from "./pages/User/PagoFailure";
-import PagoPending from "./pages/User/PagoPending";
-import NotFound from "./pages/NotFound";
+const Login = lazy(() => import("./pages/Auth/Login"));
+const Register = lazy(() => import("./pages/Auth/Register"));
+const ConfirmarReserva = lazy(() => import("./pages/User/ConfirmarReserva"));
+const Perfil = lazy(() => import("./pages/User/Perfil"));
+const LoginAdmin = lazy(() => import("./pages/Auth/LoginAdmin"));
+const AdminLayout = panel("AdminLayout");
+const Dashboard = panel("Dashboard");
+const Reservas = panel("Reservas");
+const Usuarios = panel("Usuarios");
+const Turnos = panel("Turnos");
+const Ayuda = panel("Ayuda");
+const PerfilAdmin = panel("PerfilAdmin");
+const Estadisticas = panel("Estadisticas");
+const PagoSuccess = lazy(() => import("./pages/User/PagoSuccess"));
+const PagoFailure = lazy(() => import("./pages/User/PagoFailure"));
+const PagoPending = lazy(() => import("./pages/User/PagoPending"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Todas las pantallas del panel pasan por la misma guarda (admin o developer)
 const Admin = ({ children }) => (
@@ -35,6 +40,7 @@ function App() {
     <Router>
       <AuthProvider>
         <ScrollToTop />
+        <Suspense fallback={<Splash />}>
         <Routes>
           {/* Página principal */}
           <Route path="/" element={<Home />} />
@@ -73,6 +79,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
 
         </Routes>
+        </Suspense>
       </AuthProvider>
     </Router>
   );

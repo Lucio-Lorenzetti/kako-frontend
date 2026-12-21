@@ -1,65 +1,86 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Logo from "../../assets/logo-kako-blanco.png";
+import Logo from "../../assets/web/logo-blanco.webp";
 import { useAuth } from "../../context/AuthContext";
-import "../../styles/User/Header.css";
+import "../../styles/User/Home.css";
+
+const links = [
+  { id: "inicio", label: "Inicio" },
+  { id: "turnos", label: "Turnos" },
+  { id: "servicios", label: "Servicios" },
+  { id: "como-reservar", label: "Cómo reservar" },
+  { id: "contacto", label: "Contacto" },
+];
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
 
-  const handleNavClick = (id) => {
-    setIsMenuOpen(false); // Cierra el menú al clickear
-    if (id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
+  const irA = (e, id) => {
+    e.preventDefault();
+    setMenuAbierto(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      navigate(`/#${id}`);
     }
   };
 
   return (
-    <header className="header-container">
-      <div className="header-logo-container" onClick={() => navigate("/")}>
-        <img src={Logo} alt="Logo" className="logo-header" />
-      </div>
+    <header className="hm-header">
+      <button
+        type="button"
+        className="hm-header__logo"
+        onClick={(e) => irA(e, "inicio")}
+        aria-label="Ir al inicio"
+      >
+        <img src={Logo} alt="" />
+      </button>
 
-      <div className={`hamburger-menu ${isMenuOpen ? "active" : ""}`} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-        <div className="bar"></div>
-        <div className="bar"></div>
-        <div className="bar"></div>
-      </div>
+      <button
+        type="button"
+        className="hm-menu-btn"
+        aria-expanded={menuAbierto}
+        aria-controls="hm-nav"
+        aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+        onClick={() => setMenuAbierto((v) => !v)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
 
-      <nav className={`header-nav ${isMenuOpen ? "open" : ""}`}>
-        <a href="#index" onClick={() => handleNavClick("index")}>Inicio</a>
-        <a href="#servicios" onClick={() => handleNavClick("servicios")}>Servicios</a>
-        <a href="#reservas" onClick={() => handleNavClick("reservas")}>Turnos</a>
-        <a href="#como-reservar" onClick={() => handleNavClick("como-reservar")}>Cómo Reservar</a>
-        <a href="#contacto" onClick={() => handleNavClick("contacto")}>Contacto</a>
+      <nav id="hm-nav" className={`hm-nav ${menuAbierto ? "is-open" : ""}`} aria-label="Principal">
+        {links.map((l) => (
+          <a key={l.id} href={`#${l.id}`} onClick={(e) => irA(e, l.id)}>
+            {l.label}
+          </a>
+        ))}
         {isAuthenticated && (
-          <a
-            href="/perfil"
-            onClick={(e) => {
-              e.preventDefault();
-              setIsMenuOpen(false);
+          <button
+            type="button"
+            className="hm-nav__link"
+            onClick={() => {
+              setMenuAbierto(false);
               navigate("/perfil");
             }}
           >
-            Mi Cuenta
-          </a>
-        )}
-
-        <div className="header-admin-container mobile">
-          <button className="admin-button" onClick={() => navigate("/admin/login")}>
-            Administrador
+            Mi cuenta
           </button>
-        </div>
-      </nav>
-
-      <div className="header-admin-container desktop">
-        <button className="admin-button" onClick={() => navigate("/admin/login")}>
+        )}
+        <button
+          type="button"
+          className="hm-nav__admin"
+          onClick={() => {
+            setMenuAbierto(false);
+            navigate("/admin/login");
+          }}
+        >
           Administrador
         </button>
-      </div>
+      </nav>
     </header>
   );
 };

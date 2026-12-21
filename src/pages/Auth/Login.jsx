@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import api from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
-import Header from "../../components/Auth/Header";
-import CopyRight from "../../components/Home/CopyRight";
+import Pagina from "../../components/Pagina";
 import GoogleLoginButton from "../../components/Auth/GoogleLoginButton";
-import "../../styles/Auth.css";
+import Fondo from "../../assets/web/servicios.webp";
+import FondoMovil from "../../assets/web/servicios-movil.webp";
 
 const Login = () => {
   const location = useLocation();
@@ -50,40 +50,43 @@ const Login = () => {
   };
 
   return (
-    <>
-      <Header />
-      <section className="auth-container">
-        <div className="auth-card">
-          <h1>Iniciar Sesión</h1>
+    <Pagina fondo={Fondo} fondoMovil={FondoMovil}>
+      <h1>Iniciar sesión</h1>
 
-          <div className="google-login-container">
-            <GoogleLoginButton onSuccess={handleGoogleSuccess} onError={setError} />
-          </div>
+      <GoogleLoginButton onSuccess={handleGoogleSuccess} onError={setError} />
 
-          <div className="auth-divider">o con tu email</div>
+      <div className="pg-divisor">o con tu email</div>
 
-          <form onSubmit={handleLogin}>
-            <input
-              type="email"
-              placeholder="Correo electrónico"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <input
-              type="password"
-              placeholder="Contraseña"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <button type="submit">Ingresar</button>
-          </form>
-          {error && <p className="error">{error}</p>}
-        </div>
-      </section>
-      <CopyRight />
-    </>
+      <form className="pg-form" onSubmit={handleLogin}>
+        <label className="hm-campo">
+          Correo electrónico
+          <input
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </label>
+        <label className="hm-campo">
+          Contraseña
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </label>
+        <button type="submit" className="hm-btn hm-btn--primary hm-btn--ancho">Ingresar</button>
+      </form>
+      {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
+
+      {/* El state lleva el turno elegido, para no perderlo al registrarse */}
+      <p className="pg-link">
+        ¿No tenés cuenta? <Link to="/register" state={location.state}>Registrate</Link>
+      </p>
+    </Pagina>
   );
 };
 

@@ -1,8 +1,6 @@
 // src/pages/Admin/Reservas.jsx
 import React, { useEffect, useState } from "react";
 import api from "../../api/api";
-import "../../styles/Admin/GlobalsAdmin.css";
-import "../../styles/Admin/Reservas.css";
 
 export default function Reservas() {
   const [reservas, setReservas] = useState([]);
@@ -67,17 +65,17 @@ export default function Reservas() {
 
 
   return (
-    <div className="reservas-container">
-      <div className="general-card reservas-card">
-        <h2 className="general-title">Gestión de Reservas</h2>
-        <p className="general-description">
+    <div className="pn-pagina">
+      <div className="hm-glass pn-panel">
+        <h1>Gestión de Reservas</h1>
+        <p className="pn-bajada">
           Aquí podrás ver y administrar todas las reservas de hoy y los próximos 6 días.
         </p>
 
            {/* Filtros */}
-        <div className="general-filters">
-          <label>
-            Filtrar por fecha:{" "}
+        <div className="pn-filtros">
+          <label className="hm-campo">
+            Fecha
             <input
               type="date"
               value={searchDate}
@@ -88,8 +86,8 @@ export default function Reservas() {
             />
           </label>
 
-          <label>
-            Filtrar por cancha:{" "}
+          <label className="hm-campo">
+            Cancha
             <select
               value={selectedCancha}
               onChange={(e) => {
@@ -106,8 +104,8 @@ export default function Reservas() {
             </select>
           </label>
 
-          <label>
-            Reservas por página:{" "}
+          <label className="hm-campo">
+            Por página
             <select
               value={perPage}
               onChange={(e) => {
@@ -126,34 +124,34 @@ export default function Reservas() {
           </label>
 
           {perPage !== "all" && totalPages > 1 && (
-            <div className="general-pagination-inline">
-              <button
+            <div className="pn-paginas">
+              <button className="hm-btn hm-btn--ghost hm-btn--chico" aria-label="Página anterior"
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                 disabled={currentPage === 1}
               >
-                ◀
+                ‹
               </button>
               <span>
                 {currentPage} de {totalPages}
               </span>
-              <button
+              <button className="hm-btn hm-btn--ghost hm-btn--chico" aria-label="Página siguiente"
                 onClick={() =>
                   setCurrentPage((p) => Math.min(p + 1, totalPages))
                 }
                 disabled={currentPage === totalPages}
               >
-                ▶
+                ›
               </button>
             </div>
           )}
         </div>
 
-        {loading && <p className="reservas-loading">Cargando reservas...</p>}
-        {error && <p className="reservas-error">{error}</p>}
+        {loading && <p>Cargando reservas...</p>}
+        {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
 
         {!loading && !error && (
-          <div className="general-table-wrapper">
-            <table className="general-table">
+          <div className="pn-tabla">
+            <table>
               <thead>
                 <tr>
                   <th>Día</th>
@@ -192,7 +190,7 @@ export default function Reservas() {
                   })
                 ) : (
                   <tr>
-                    <td colSpan="5">No hay reservas en los próximos 7 días</td>
+                    <td colSpan="7">No hay reservas en los próximos 7 días</td>
                   </tr>
                 )}
               </tbody>

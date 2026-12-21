@@ -1,0 +1,30 @@
+# Kako Padel - cancha de pádel techada en Bahía Blanca
+# Se permite indexar la página pública; se excluyen las áreas privadas.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /perfil
+Disallow: /reservar/
+Disallow: /pago/
+
+# Asistentes de IA: mismo criterio que el resto.
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /perfil
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /perfil
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /perfil
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://kakopadel.vercel.app/sitemap.xml

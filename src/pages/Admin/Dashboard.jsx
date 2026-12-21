@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import api from "../../api/api";
-import "../../styles/Admin/Dashboard.css";
-import "../../styles/Admin/GlobalsAdmin.css";
 
 export default function Dashboard() {
   const [reservas, setReservas] = useState([]);
@@ -100,8 +98,7 @@ export default function Dashboard() {
   };
 
   // Ancho del input de precio en función de la cantidad de dígitos, para que el número no se corte.
-  // El input es border-box (padding 25px izq + 6px der + 4px borde = 35px), así que ese margen
-  // se suma aparte del ancho en "ch" que ocupan los dígitos.
+  // El input es border-box: el relleno y el borde se suman aparte de los dígitos ("ch").
   const inputWidth = (valor) => `calc(${Math.max(String(valor ?? "").length, 1)}ch + 45px)`;
 
   // ───────────────────────────────
@@ -160,18 +157,18 @@ export default function Dashboard() {
   // Render principal
   // ───────────────────────────────
   return (
-    <div className="dashboard-container">
+    <div className="pn-pagina">
       {/* Reservas de hoy */}
-      <div className="general-card">
-        <h3 className="general-title">Reservas de hoy</h3>
+      <div className="hm-glass pn-panel">
+        <h2>Reservas de hoy</h2>
         {loading && <p>Cargando reservas...</p>}
-        {error && <p className="text-red-500">{error}</p>}
+        {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
         {!loading && !error && reservas.length === 0 && (
           <p>No hay reservas hoy.</p>
         )}
         {!loading && !error && reservas.length > 0 && (
-          <div className="general-table-wrapper">
-          <table className="general-table">
+          <div className="pn-tabla">
+          <table>
             <thead>
               <tr>
                 <th>Horario</th>
@@ -184,12 +181,7 @@ export default function Dashboard() {
               {reservas.map((reserva) => (
                 <React.Fragment key={reserva.id}>
                   <tr>
-                    <td
-                      className="cursor-pointer font-semibold"
-                      onClick={() => toggleExpand(reserva.id)}
-                    >
-                      {reserva.turno?.hora?.slice(0, 5) || "—"}
-                    </td>
+                    <td>{reserva.turno?.hora?.slice(0, 5) || "—"}</td>
                     <td>{reserva.turno?.cancha || "—"}</td>
                     <td>
                       {reserva.user?.nombre ??
@@ -199,7 +191,7 @@ export default function Dashboard() {
                     <td>
                       <button
                         onClick={() => toggleExpand(reserva.id)}
-                        className="btn-secondary"
+                        className="hm-btn hm-btn--ghost hm-btn--chico"
                       >
                         {expandedId === reserva.id
                           ? "Ocultar"
@@ -209,37 +201,37 @@ export default function Dashboard() {
                   </tr>
                   {expandedId === reserva.id && (
                     <tr>
-                      <td colSpan="4" className="expanded-info">
-                        <p>
-                          <strong>Horario:</strong> {reserva.turno?.hora}
-                        </p>
-                        <p>
-                          <strong>Cancha:</strong> {reserva.turno?.cancha}
-                        </p>
-                        <p>
-                          <strong>Jugadores:</strong>{" "}
-                          {reserva.cantidad_jugadores}
-                        </p>
-                        <p>
-                          <strong>Paletas:</strong>{" "}
-                          {reserva.prestar_paletas ? "Sí" : "No"}
-                        </p>
-                        <p>
-                          <strong>Buscar pareja:</strong>{" "}
-                          {reserva.buscar_pareja ? "Sí" : "No"}
-                        </p>
-                        <p>
-                          <strong>Usuario:</strong>{" "}
-                          {reserva.user?.nombre ??
-                            reserva.nombre_jugador ??
-                            "—"}
-                        </p>
-                        <p>
-                          <strong>WhatsApp:</strong>{" "}
-                          {reserva.user?.celular ??
-                            reserva.whatsapp ??
-                            "—"}
-                        </p>
+                      <td colSpan="4">
+                        <dl className="pn-detalle">
+                          <div>
+                            <dt>Horario</dt>
+                            <dd>{reserva.turno?.hora}</dd>
+                          </div>
+                          <div>
+                            <dt>Cancha</dt>
+                            <dd>{reserva.turno?.cancha}</dd>
+                          </div>
+                          <div>
+                            <dt>Jugadores</dt>
+                            <dd>{reserva.cantidad_jugadores}</dd>
+                          </div>
+                          <div>
+                            <dt>Paletas</dt>
+                            <dd>{reserva.prestar_paletas ? "Sí" : "No"}</dd>
+                          </div>
+                          <div>
+                            <dt>Buscar pareja</dt>
+                            <dd>{reserva.buscar_pareja ? "Sí" : "No"}</dd>
+                          </div>
+                          <div>
+                            <dt>Usuario</dt>
+                            <dd>{reserva.user?.nombre ?? reserva.nombre_jugador ?? "—"}</dd>
+                          </div>
+                          <div>
+                            <dt>WhatsApp</dt>
+                            <dd>{reserva.user?.celular ?? reserva.whatsapp ?? "—"}</dd>
+                          </div>
+                        </dl>
                       </td>
                     </tr>
                   )}
@@ -252,10 +244,10 @@ export default function Dashboard() {
       </div>
 
       {/* Precios y habilitación */}
-      <div className="general-card precio-card">
-        <h3 className="general-title">Turnos</h3>
-        <div className="general-table-wrapper">
-          <table className="general-table">
+      <div className="hm-glass pn-panel">
+        <h2>Turnos</h2>
+        <div className="pn-tabla">
+          <table>
             <thead>
               <tr>
                 <th>Cancha</th>
@@ -273,7 +265,7 @@ export default function Dashboard() {
             <td>
               <button
                 onClick={() => toggleCancha("Interior")}
-                className={`btn-secondary ${habilitadoInterior ? "habilitada" : "deshabilitada"}`}
+                className={`hm-btn hm-btn--chico ${habilitadoInterior ? "hm-btn--ghost" : "hm-btn--peligro"}`}
               >
                 {habilitadoInterior ? "Habilitada" : "Deshabilitada"}
               </button>
@@ -281,34 +273,36 @@ export default function Dashboard() {
             <td>
               <button
                 onClick={() => toggleRequiere4("Interior")}
-                className="btn-secondary"
+                className="hm-btn hm-btn--ghost hm-btn--chico"
               >
                 {requiere4Interior ? "Solo 4 jugadores" : "Libre (2 o 4)"}
               </button>
             </td>
             <td>
               {/* Contenedor para el símbolo pegado al input */}
-              <div className="input-symbol-wrapper">
-                <span className="input-symbol">$</span>
+              <div className="pn-precio">
+                <span>$</span>
                 <input
                   type="number"
                   step="1"
+                  aria-label="Precio total, cancha Interior"
                   value={precioInterior}
                   onChange={(e) => setPrecioInterior(e.target.value)}
-                  className="input-tablas"
+                  className="pn-control"
                   style={{ width: inputWidth(precioInterior) }}
                 />
               </div>
             </td>
             <td>
-              <div className="input-symbol-wrapper">
-                <span className="input-symbol">$</span>
+              <div className="pn-precio">
+                <span>$</span>
                 <input
                   type="number"
                   step="1"
+                  aria-label="Seña, cancha Interior"
                   value={senaInterior}
                   onChange={(e) => setSenaInterior(e.target.value)}
-                  className={`input-tablas ${parseFloat(senaInterior) > parseFloat(precioInterior) ? "input-error" : ""}`}
+                  className={`pn-control ${parseFloat(senaInterior) > parseFloat(precioInterior) ? "con-error" : ""}`}
                   style={{ width: inputWidth(senaInterior) }}
                 />
               </div>
@@ -316,7 +310,7 @@ export default function Dashboard() {
             <td>
               <button
                 onClick={() => handleGuardarPrecio("Interior")}
-                className="btn-primary"
+                className="hm-btn hm-btn--primary hm-btn--chico"
                 disabled={savingInterior}
               >
                 {savingInterior ? "Guardando..." : "Guardar"}
@@ -329,7 +323,7 @@ export default function Dashboard() {
             <td>
               <button
                 onClick={() => toggleCancha("Exterior")}
-                className={`btn-secondary ${habilitadoExterior ? "habilitada" : "deshabilitada"}`}
+                className={`hm-btn hm-btn--chico ${habilitadoExterior ? "hm-btn--ghost" : "hm-btn--peligro"}`}
               >
                 {habilitadoExterior ? "Habilitada" : "Deshabilitada"}
               </button>
@@ -337,34 +331,36 @@ export default function Dashboard() {
             <td>
               <button
                 onClick={() => toggleRequiere4("Exterior")}
-                className="btn-secondary"
+                className="hm-btn hm-btn--ghost hm-btn--chico"
               >
                 {requiere4Exterior ? "Solo 4 jugadores" : "Libre (2 o 4)"}
               </button>
             </td>
             <td>
               {/* Contenedor para el símbolo pegado al input */}
-              <div className="input-symbol-wrapper">
-                <span className="input-symbol">$</span>
+              <div className="pn-precio">
+                <span>$</span>
                 <input
                   type="number"
                   step="1"
+                  aria-label="Precio total, cancha Exterior"
                   value={precioExterior}
                   onChange={(e) => setPrecioExterior(e.target.value)}
-                  className="input-tablas"
+                  className="pn-control"
                   style={{ width: inputWidth(precioExterior) }}
                 />
               </div>
             </td>
             <td>
-              <div className="input-symbol-wrapper">
-                <span className="input-symbol">$</span>
+              <div className="pn-precio">
+                <span>$</span>
                 <input
                   type="number"
                   step="1"
+                  aria-label="Seña, cancha Exterior"
                   value={senaExterior}
                   onChange={(e) => setSenaExterior(e.target.value)}
-                  className={`input-tablas ${parseFloat(senaExterior) > parseFloat(precioExterior) ? "input-error" : ""}`}
+                  className={`pn-control ${parseFloat(senaExterior) > parseFloat(precioExterior) ? "con-error" : ""}`}
                   style={{ width: inputWidth(senaExterior) }}
                 />
               </div>
@@ -372,7 +368,7 @@ export default function Dashboard() {
             <td>
               <button
                 onClick={() => handleGuardarPrecio("Exterior")}
-                className="btn-primary"
+                className="hm-btn hm-btn--primary hm-btn--chico"
                 disabled={savingExterior}
               >
                 {savingExterior ? "Guardando..." : "Guardar"}

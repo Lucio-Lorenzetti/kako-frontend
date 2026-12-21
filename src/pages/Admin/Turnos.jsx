@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import api from "../../api/api";
-import "../../styles/Admin/Turnos.css";
-import "../../styles/Admin/GlobalsAdmin.css";
 
 export default function Turnos() {
   const [turnos, setTurnos] = useState([]);
@@ -80,39 +78,39 @@ export default function Turnos() {
       : filteredTurnos.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div className="turnos-container">
-      <div className="general-card">
-        <h2 className="general-title">Gestión de Turnos</h2>
+    <div className="pn-pagina">
+      <div className="hm-glass pn-panel">
+        <h1>Gestión de Turnos</h1>
         
-        <div className="general-filters">
-          <label>Fecha: <input type="date" value={searchDate} onChange={(e) => { setSearchDate(e.target.value); setCurrentPage(1); }} /></label>
-          <label>Cancha: 
+        <div className="pn-filtros">
+          <label className="hm-campo">Fecha <input type="date" value={searchDate} onChange={(e) => { setSearchDate(e.target.value); setCurrentPage(1); }} /></label>
+          <label className="hm-campo">Cancha
             <select value={selectedCancha} onChange={(e) => { setSelectedCancha(e.target.value); setCurrentPage(1); }}>
               <option value="">Todas</option>
               {canchas.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
-          <label>Por página: 
+          <label className="hm-campo">Por página
             <select value={perPage} onChange={(e) => { setPerPage(e.target.value === "all" ? "all" : parseInt(e.target.value)); setCurrentPage(1); }}>
               {[7, 14, 28, 42, "all"].map((n) => <option key={n} value={n}>{n === "all" ? "Todos" : n}</option>)}
             </select>
           </label>
 
           {perPage !== "all" && totalPages > 1 && (
-            <div className="general-pagination-inline">
-              <button onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))} disabled={currentPage === 1}>{"<"}</button>
+            <div className="pn-paginas">
+              <button className="hm-btn hm-btn--ghost hm-btn--chico" aria-label="Página anterior" onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))} disabled={currentPage === 1}>‹</button>
               <span>{currentPage} / {totalPages}</span>
-              <button onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))} disabled={currentPage === totalPages}>{">"}</button>
+              <button className="hm-btn hm-btn--ghost hm-btn--chico" aria-label="Página siguiente" onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))} disabled={currentPage === totalPages}>›</button>
             </div>
           )}
         </div>
 
         {loading && <p>Cargando turnos...</p>}
-        {error && <p className="error">{error}</p>}
+        {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
 
         {!loading && !error && (
-          <div className="general-table-wrapper">
-            <table className="general-table">
+          <div className="pn-tabla">
+            <table>
               <thead>
                 <tr>
                   <th>Día</th>
@@ -135,18 +133,18 @@ export default function Turnos() {
                     <tr key={turno.id}>
                       <td>{turno.fecha ? turno.fecha.split("T")[0].split("-").reverse().slice(0, 2).join("/") : "-"}</td>
                       <td>
-                        <strong style={{ color: estaAjustado ? '#e62222' : 'inherit' }}>
+                        <strong className={estaAjustado ? "pn-ajustado" : ""}>
                           {horaLimpia}
                         </strong>
                         {estaAjustado && (
-                          <span style={{ fontSize: '10px', display: 'block', color: '#e62222', fontWeight: 'bold' }}>
-                            {estaRetrasado ? "RETRASADO" : "ADELANTADO"}
-                          </span>
+                          <small className="pn-ajustado">
+                            {estaRetrasado ? "Retrasado" : "Adelantado"}
+                          </small>
                         )}
                       </td>
                       <td>{turno.cancha}</td>
                       <td>
-                        <select value={turno.estado} onChange={(e) => handleEstadoChange(turno.id, e.target.value)} className={`estado-select ${turno.estado?.toLowerCase() || ""}`}>
+                        <select value={turno.estado} onChange={(e) => handleEstadoChange(turno.id, e.target.value)} className={`pn-control ${turno.estado?.toLowerCase() || ""}`}>
                           <option value="disponible">Disponible</option>
                           <option value="reservado">Reservado</option>
                           <option value="inactivo">Inactivo</option>
@@ -155,7 +153,7 @@ export default function Turnos() {
                       <td>
                         {estaAjustado ? (
                           <button
-                            className="estado-select"
+                            className="hm-btn hm-btn--ghost hm-btn--chico"
                             onClick={() =>
                               handleAjusteHorario(
                                 turno.id,
@@ -163,38 +161,20 @@ export default function Turnos() {
                                 "¿Deseas volver al horario ORIGINAL?"
                               )
                             }
-                            style={{
-                              backgroundColor: 'rgb(83, 83, 83)',
-                              color: 'white',
-                              cursor: 'pointer',
-                              width: '100%'
-                            }}
                           >
                             Original
                           </button>
                         ) : (
-                          <div style={{ display: 'flex', gap: '4px' }}>
+                          <div className="pn-acciones">
                             <button
-                              className="estado-select"
+                              className="hm-btn hm-btn--ghost hm-btn--chico"
                               onClick={() => handleAjusteHorario(turno.id, "adelantar", "¿Deseas ADELANTAR 30 minutos?")}
-                              style={{
-                                backgroundColor: 'var(--color-padel)',
-                                color: 'white',
-                                cursor: 'pointer',
-                                flex: 1
-                              }}
                             >
                               Adelantar
                             </button>
                             <button
-                              className="estado-select"
+                              className="hm-btn hm-btn--ghost hm-btn--chico"
                               onClick={() => handleAjusteHorario(turno.id, "retrasar", "¿Deseas RETRASAR 30 minutos?")}
-                              style={{
-                                backgroundColor: 'var(--color-padel)',
-                                color: 'white',
-                                cursor: 'pointer',
-                                flex: 1
-                              }}
                             >
                               Retrasar
                             </button>

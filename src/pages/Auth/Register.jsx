@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import api from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
-import Header from "../../components/Auth/Header";
-import CopyRight from "../../components/Home/CopyRight";
+import Pagina from "../../components/Pagina";
 import GoogleLoginButton from "../../components/Auth/GoogleLoginButton";
-import "../../styles/Auth.css";
+import Fondo from "../../assets/web/hero.webp";
+import FondoMovil from "../../assets/web/hero-movil.webp";
 
 const Register = () => {
+  const location = useLocation();
   const navigate = useNavigate();
   const { login } = useAuth();
 
@@ -22,7 +23,12 @@ const Register = () => {
 
   const handleGoogleSuccess = (user, token) => {
     login(token, user);
-    navigate("/");
+    const turno = location.state?.turno;
+    if (turno) {
+      navigate(`/reservar/${turno.id}`, { state: { turno } });
+    } else {
+      navigate(location.state?.from || "/");
+    }
   };
 
   const handleRegister = async (e) => {
@@ -49,8 +55,8 @@ const Register = () => {
 
       console.log("Registro exitoso:", response.data);
 
-      // Redirigir al login después del registro
-      navigate("/login");
+      // Redirigir al login después del registro, sin perder el turno elegido
+      navigate("/login", { state: location.state });
     } catch (err) {
       console.error("Error en registro:", err.response?.data || err.message);
 
@@ -68,63 +74,74 @@ const Register = () => {
   };
 
   return (
-    <>
-      {/* <Header /> { Header con botón “Registrarse” */}
-      <section className="auth-container">
-        <div className="auth-card">
-          <h1>Registrarse</h1>
+    <Pagina fondo={Fondo} fondoMovil={FondoMovil}>
+      <h1>Registrarse</h1>
 
-          <div className="google-login-container">
-            <GoogleLoginButton onSuccess={handleGoogleSuccess} onError={setError} />
-          </div>
+      <GoogleLoginButton onSuccess={handleGoogleSuccess} onError={setError} />
 
-          <div className="auth-divider">o con tu email</div>
+      <div className="pg-divisor">o con tu email</div>
 
-          <form onSubmit={handleRegister}>
-            <input
-              type="text"
-              placeholder="Nombre"
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-              required
-            />
-            <input
-              type="text"
-              placeholder="Apellido"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              required
-            />
-            <input
-              type="email"
-              placeholder="Correo electrónico"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <input
-              type="password"
-              placeholder="Contraseña"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <input
-              type="password"
-              placeholder="Confirmar contraseña"
-              value={passwordConfirm}
-              onChange={(e) => setPasswordConfirm(e.target.value)}
-              required
-            />
-            <button type="submit" disabled={loading}>
-              {loading ? "Registrando..." : "Registrarse"}
-            </button>
-          </form>
-          {error && <p className="error">{error}</p>}
-        </div>
-      </section>
-      <CopyRight />
-    </>
+      <form className="pg-form" onSubmit={handleRegister}>
+        <label className="hm-campo">
+          Nombre
+          <input
+            type="text"
+            autoComplete="given-name"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            required
+          />
+        </label>
+        <label className="hm-campo">
+          Apellido
+          <input
+            type="text"
+            autoComplete="family-name"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            required
+          />
+        </label>
+        <label className="hm-campo">
+          Correo electrónico
+          <input
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </label>
+        <label className="hm-campo">
+          Contraseña
+          <input
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </label>
+        <label className="hm-campo">
+          Confirmar contraseña
+          <input
+            type="password"
+            autoComplete="new-password"
+            value={passwordConfirm}
+            onChange={(e) => setPasswordConfirm(e.target.value)}
+            required
+          />
+        </label>
+        <button type="submit" className="hm-btn hm-btn--primary hm-btn--ancho" disabled={loading}>
+          {loading ? "Registrando..." : "Registrarse"}
+        </button>
+      </form>
+      {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
+
+      <p className="pg-link">
+        ¿Ya tenés cuenta? <Link to="/login" state={location.state}>Iniciá sesión</Link>
+      </p>
+    </Pagina>
   );
 };
 

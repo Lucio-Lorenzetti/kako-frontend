@@ -61,14 +61,14 @@ const MercadoPagoButton = ({ reservaData = {} }) => {
         <button
           type="button"
           onClick={createPreferenceId}
-          className="btn-reservar"
+          className="hm-btn hm-btn--primary hm-btn--ancho"
           disabled={loading}
         >
           {loading ? "Generando pago..." : "Pagar con Mercado Pago"}
         </button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
 
       <div id="wallet_container" aria-hidden={!preferenceId} style={{ display: preferenceId ? "block" : "none" }}>
         {preferenceId && <Wallet initialization={{ preferenceId }} />}

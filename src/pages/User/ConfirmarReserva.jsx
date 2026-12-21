@@ -1,12 +1,12 @@
-import { useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import MercadoPagoButton from "../../components/Home/MercadoPagoButton";
 import api from "../../api/api";
 import { useAuth } from "../../context/AuthContext";
 import { parseFechaLocal } from "../../utils/fechas";
-import Header from "../../components/Auth/Header";
-import CopyRight from "../../components/Home/CopyRight";
-import "../../styles/User/ConfirmarReserva.css";
+import Pagina from "../../components/Pagina";
+import Fondo from "../../assets/web/servicios.webp";
+import FondoMovil from "../../assets/web/servicios-movil.webp";
 
 const ConfirmarReserva = () => {
   const location = useLocation();
@@ -79,151 +79,134 @@ const ConfirmarReserva = () => {
     e.preventDefault();
   };
 
-  if (loading) return <p>Cargando turno...</p>;
+  const base = { fondo: Fondo, fondoMovil: FondoMovil };
 
   if (!turno) {
-    return <p>No se encontró información del turno seleccionado.</p>;
+    const buscando = loading || !error;
+    return (
+      <Pagina {...base}>
+        <h1>{buscando ? "Cargando turno..." : "No encontramos ese turno"}</h1>
+        {!buscando && (
+          <>
+            <p className="pg-texto">Puede que ya no esté disponible. Elegí otro horario.</p>
+            <Link to="/#turnos" className="hm-btn hm-btn--primary hm-btn--ancho">Ver turnos</Link>
+          </>
+        )}
+      </Pagina>
+    );
   }
 
   return (
-  <>
-    <Header />
-    <section className="confirmar-container">
-      <div className="confirmar-card">
-        {user ? (
-          <h1 className="titulo">
-            Hola {user.name}, confirmá tu reserva
-          </h1>
-        ) : (
-          <h1 className="titulo">Cargando tus datos...</h1>
-        )}
+    <Pagina {...base} ancho="grande">
+      <h1>{user ? `Hola ${user.name}, confirmá tu reserva` : "Cargando tus datos..."}</h1>
 
-        <div className="confirmar-grid">
-          {/* Columna izquierda - Formulario */}
-          <form className="form-col" onSubmit={handleConfirmar}>
-            <label>
-              Nº WhatsApp:
-              <input
-                type="tel"
-                placeholder="Ej: 2915551234"
-                value={telefono}
-                onChange={(e) => {
-                  const value = e.target.value.replace(/\D/g, "").slice(0, 10);
-                  setTelefono(value);
+      <div className="pg-reserva">
+        <form className="pg-form" onSubmit={handleConfirmar}>
+          <label className="hm-campo">
+            Nº de WhatsApp
+            <input
+              type="tel"
+              autoComplete="tel-national"
+              placeholder="Ej: 2915551234"
+              value={telefono}
+              onChange={(e) => {
+                const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+                setTelefono(value);
+              }}
+              maxLength="10"
+              required
+            />
+          </label>
+
+          <label className="hm-campo">
+            Cantidad de jugadores
+            <select
+              value={jugadores}
+              onChange={(e) => setJugadores(e.target.value)}
+              required
+              disabled={requiere4}
+            >
+              {!requiere4 && <option value="2">2</option>}
+              <option value="4">4</option>
+            </select>
+          </label>
+          {requiere4 && (
+            <p className="pg-aviso">
+              Actualmente esta cancha está habilitada solo para reservas de 4 jugadores.
+            </p>
+          )}
+
+          <label className="hm-campo">
+            ¿Necesitás paleta?
+            <select
+              value={prestamoPaletas}
+              onChange={(e) => setPrestamoPaletas(e.target.value)}
+              required
+            >
+              <option value="true">Sí</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+
+          <label className="hm-campo">
+            ¿Buscás pareja?
+            <select
+              value={buscoPareja}
+              onChange={(e) => setBuscoPareja(e.target.value)}
+              required
+            >
+              <option value="true">Sí</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+
+          <div className="pg-pago">
+            {isFormValid() ? (
+              <MercadoPagoButton
+                reservaData={{
+                  turno_id: turno.id,
+                  cantidad_jugadores: jugadores,
+                  buscar_pareja: buscoPareja === "true",
+                  whatsapp: telefono,
+                  necesita_paleta: prestamoPaletas === "true",
                 }}
-                maxLength="10"
-                required
               />
-            </label>
-
-            <label>
-              Cantidad de jugadores:
-              <select
-                value={jugadores}
-                onChange={(e) => setJugadores(e.target.value)}
-                required
-                disabled={requiere4}
-              >
-                {!requiere4 && <option value="2">2</option>}
-                <option value="4">4</option>
-              </select>
-              {requiere4 && (
-                <p className="nota-requiere4">
-                  Actualmente esta cancha está habilitada solo para reservas de 4 jugadores.
+            ) : (
+              <>
+                <button type="button" className="hm-btn hm-btn--primary hm-btn--ancho" disabled>
+                  Completá los datos para pagar
+                </button>
+                <p className="pg-aviso">
+                  {telefono.length !== 10
+                    ? "Ingresá tu WhatsApp de 10 dígitos para pagar."
+                    : "No pudimos calcular la seña de este turno. Probá con otro horario."}
                 </p>
-              )}
-              <p className="precio-total">
-                Monto de la seña a pagar: $
-                {Number(turno.sena).toLocaleString("es-AR")}
-              </p>
-            </label>
-
-            <label>
-              ¿Necesitás Paleta?
-              <select
-                value={prestamoPaletas}
-                onChange={(e) => setPrestamoPaletas(e.target.value)}
-                required
-              >
-                <option value="true">Sí</option>
-                <option value="false">No</option>
-              </select>
-            </label>
-
-            <label>
-              ¿Buscás Pareja?
-              <select
-                value={buscoPareja}
-                onChange={(e) => setBuscoPareja(e.target.value)}
-                required
-              >
-                <option value="true">Sí</option>
-                <option value="false">No</option>
-              </select>
-            </label>
-
-            <div className="boton-container">
-              {!isFormValid() && (
-                <>
-                  <button
-                    type="button"
-                    className="btn-reservar disabled"
-                    disabled
-                    onClick={() =>
-                      setError(
-                        "Por favor completá tu número de WhatsApp correctamente (10 dígitos)."
-                      )
-                    }
-                  >
-                    Completá los datos para pagar
-                  </button>
-                  <p className="nota-requiere4">
-                    {telefono.length !== 10
-                      ? "Ingresá tu WhatsApp de 10 dígitos para pagar."
-                      : "No pudimos calcular la seña de este turno. Probá con otro horario."}
-                  </p>
-                </>
-              )}
-
-              {isFormValid() && (
-                <MercadoPagoButton
-                  reservaData={{
-                    turno_id: turno.id,
-                    cantidad_jugadores: jugadores,
-                    buscar_pareja: buscoPareja === "true",
-                    whatsapp: telefono,
-                    necesita_paleta: prestamoPaletas === "true",
-                  }}
-                />
-
-              )}
-            </div>
-          </form>
-
-          {/* Columna derecha - Info turno */}
-          <div className="picker-col">
-            <div className="picker-card">
-              <h3>Fecha</h3>
-              <p>{parseFechaLocal(turno.fecha).toLocaleDateString("es-AR")}</p>
-            </div>
-            <div className="picker-card">
-              <h3>Hora</h3>
-              <p>{turno.hora.slice(0, 5)} hs</p>
-            </div>
-            <div className="picker-card">
-              <h3>Cancha</h3>
-              <p>{turno.cancha}</p>
-            </div>
+              </>
+            )}
           </div>
-        </div>
+        </form>
 
-        {error && <p className="error">{error}</p>}
+        <dl className="pg-turno">
+          <div>
+            <dt>Fecha</dt>
+            <dd>{parseFechaLocal(turno.fecha).toLocaleDateString("es-AR")}</dd>
+          </div>
+          <div>
+            <dt>Hora</dt>
+            <dd>{turno.hora.slice(0, 5)} hs</dd>
+          </div>
+          <div>
+            <dt>Cancha</dt>
+            <dd>{turno.cancha}</dd>
+          </div>
+          <div>
+            <dt>Seña a pagar</dt>
+            <dd>${Number(turno.sena).toLocaleString("es-AR")}</dd>
+          </div>
+        </dl>
       </div>
-    </section>
-    <CopyRight />
-  </>
-);
-
+    </Pagina>
+  );
 };
 
 export default ConfirmarReserva;

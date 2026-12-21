@@ -1,30 +1,29 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/api";
-import Logo from "../assets/logo-kako-blanco.png";
 
 const AuthContext = createContext(null);
 
 // El backend usa Laravel Sanctum con Bearer tokens (no cookies), asi que
 // la sesion se reconstruye aca en el front: al montar la app, si hay un
-// token guardado se valida contra /me antes de dejar pasar a cualquier
-// pantalla, para no mostrar un flash de "no logueado" en un refresh.
+// token guardado se valida contra /me. Las paginas publicas se muestran sin
+// esperar esa respuesta; las privadas esperan en RutaPrivada.
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !!localStorage.getItem("token"));
 
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+    if (!token) return;
+
+    // Si mientras tanto inicio sesion de nuevo, esta respuesta ya no vale
+    const vigente = () => localStorage.getItem("token") === token;
 
     api
       .get("/me")
-      .then((res) => setUser(res.data))
+      .then((res) => vigente() && setUser(res.data))
       .catch((err) => {
-        if (err.response?.status === 401) {
+        if (err.response?.status === 401 && vigente()) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           setUser(null);
@@ -57,18 +56,10 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="auth-splash">
-        <img src={Logo} alt="Kako Padel" className="auth-splash-logo" />
-        <span className="auth-splash-spinner" aria-hidden="true"></span>
-      </div>
-    );
-  }
-
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, login, logout }}
+      // Mientras se valida el token se lo da por bueno: si no sirve, RutaPrivada redirige
+      value={{ user, loading, isAuthenticated: !!user || loading, login, logout }}
     >
       {children}
     </AuthContext.Provider>

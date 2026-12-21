@@ -1,0 +1,186 @@
+/* =====================================================
+   Páginas públicas fuera de la home: login, registro, reserva, pagos, mi cuenta y 404.
+   Usan las piezas de Home.css (hm-screen, hm-glass, hm-btn, hm-eyebrow).
+   ===================================================== */
+
+.pg-panel {
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 40px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.pg-panel--chico { max-width: 440px; }
+.pg-panel--grande { max-width: 960px; }
+
+.pg-panel h1 {
+  margin: 0 0 18px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.pg-panel--centrado { text-align: center; }
+
+.pg-texto {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.pg-link {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 15px;
+}
+
+.pg-link a,
+.pg-link a:visited {
+  color: var(--hm-texto);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--hm-violeta);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Formularios ---------- */
+
+.pg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hm-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hm-texto);
+}
+
+/* 16px: con menos, el iPhone hace zoom al tocar el campo */
+.hm-campo input,
+.hm-campo select,
+.pn-control {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(150, 119, 157, 0.55);
+  border-radius: 12px;
+  background: var(--hm-blanco);
+  color: var(--hm-texto);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hm-campo input::placeholder { color: #767676; }
+
+.hm-campo input:focus,
+.hm-campo select:focus,
+.pn-control:focus {
+  outline: none;
+  border-color: var(--hm-violeta);
+  box-shadow: 0 0 0 3px rgba(150, 119, 157, 0.4);
+}
+
+.hm-campo select:disabled { background: #eceaed; }
+
+.hm-btn--ancho { width: 100%; }
+
+.hm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pg-aviso {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-left: 4px solid var(--hm-celeste);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.pg-aviso--error { border-left-color: #b3262d; color: #8a1f24; }
+.pg-aviso--ok { border-left-color: #1f8a3b; color: #17622b; }
+.pg-form + .pg-aviso,
+.pg-reserva + .pg-aviso { margin-top: 14px; }
+
+.pg-divisor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.pg-divisor::before,
+.pg-divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(51, 51, 51, 0.3);
+}
+
+/* ---------- Confirmar reserva ---------- */
+
+.pg-reserva {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.pg-turno {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.pg-turno div {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border-left: 4px solid var(--hm-violeta);
+  background: var(--hm-blanco);
+}
+
+.pg-turno dt { font-size: 13px; color: #555; }
+.pg-turno dd { margin: 0; font-size: 1.3rem; font-weight: 800; }
+
+.pg-pago {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Pagos ---------- */
+
+.pg-logo {
+  display: block;
+  width: min(240px, 70%);
+  height: auto;
+  margin: 0 auto 24px;
+}
+
+@media (max-width: 760px) {
+  .pg-reserva { grid-template-columns: 1fr; }
+
+  /* Primero qué turno es, después el formulario */
+  .pg-turno {
+    order: -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pg-turno div { padding: 10px 12px; }
+  .pg-turno dd { font-size: 1rem; }
+}

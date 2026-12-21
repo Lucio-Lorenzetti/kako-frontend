@@ -1,0 +1,186 @@
+/* =====================================================
+   Panel de administración. Misma base que el sitio: foto, paneles translúcidos,
+   violeta para encabezados y celeste para la acción principal.
+   ===================================================== */
+
+.hm-header__logo { align-items: center; gap: 10px; }
+
+.hm-header__rol {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--hm-blanco);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hm-nav a.active { background: rgba(255, 255, 255, 0.3); }
+
+.pn-pagina {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pn-pagina--chica { max-width: 460px; }
+
+.pn-panel {
+  padding: clamp(16px, 2.5vw, 30px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.pn-panel h1,
+.pn-panel h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.pn-bajada { margin: 0 0 18px; }
+.pn-panel h1 + .pn-tabla,
+.pn-panel h2 + .pn-tabla,
+.pn-panel h1 + .pn-filtros { margin-top: 16px; }
+
+/* ---------- Filtros ---------- */
+
+.pn-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pn-filtros .hm-campo { flex: 0 1 220px; }
+
+.pn-paginas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+/* ---------- Botones chicos, para tablas ---------- */
+
+.hm-btn--chico {
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.hm-btn--peligro {
+  border: 2px solid #b3262d;
+  background: var(--hm-blanco);
+  color: #8a1f24;
+}
+
+.pn-acciones { display: flex; justify-content: center; gap: 6px; }
+
+/* ---------- Tablas ---------- */
+
+.pn-tabla {
+  max-height: 75vh;
+  overflow: auto;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.pn-tabla table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.pn-tabla th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 10px;
+  background: var(--hm-violeta);
+  color: var(--hm-blanco);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pn-tabla td:first-child { white-space: nowrap; }
+
+.pn-tabla td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(150, 119, 157, 0.3);
+  text-align: center;
+  font-weight: 500;
+}
+
+.pn-tabla tbody tr:last-child td { border-bottom: 0; }
+
+.pn-tabla .pn-control {
+  width: auto;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pn-control.reservado { background: #e3edf4; border-color: var(--hm-celeste); }
+.pn-control.inactivo { background: #f7e9ea; border-color: #b3262d; color: #8a1f24; }
+
+.pn-ajustado { color: #8a1f24; }
+small.pn-ajustado { display: block; font-size: 12px; font-weight: 700; }
+
+.pn-detalle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  text-align: left;
+}
+
+.pn-detalle dt { font-size: 13px; color: #555; }
+.pn-detalle dd { margin: 0; font-weight: 700; }
+
+/* Precio con el $ adentro. El ancho lo pone el JS según las cifras */
+.pn-precio { position: relative; display: inline-flex; align-items: center; }
+.pn-precio span { position: absolute; left: 12px; font-weight: 700; pointer-events: none; }
+.pn-tabla .pn-precio .pn-control { min-width: 84px; padding-left: 26px; appearance: textfield; -moz-appearance: textfield; }
+
+.pn-precio input::-webkit-inner-spin-button,
+.pn-precio input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.pn-control.con-error { border-color: #b3262d; background: #f7e9ea; color: #8a1f24; }
+
+/* ---------- Ayuda y estadísticas ---------- */
+
+.pn-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 14px;
+}
+
+.pn-tarjeta {
+  padding: 18px;
+  border-radius: 18px;
+  border-top: 4px solid var(--hm-celeste);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.pn-tarjeta h2 { font-size: 1.15rem; }
+.pn-tarjeta ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+.pn-tarjeta li + li { margin-top: 6px; }
+
+.pn-dato { display: flex; flex-direction: column; gap: 4px; }
+.pn-dato strong { font-size: 2.6rem; line-height: 1; font-weight: 800; }
+.pn-dato span { font-weight: 700; }
+.pn-dato small { font-size: 14px; }
+
+@media (max-width: 860px) {
+  .pn-filtros .hm-campo { flex: 1 1 140px; }
+  .pn-paginas { margin: 0 auto; }
+}

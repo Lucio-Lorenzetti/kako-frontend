@@ -109,6 +109,17 @@
   color: #a9adb6;
 }
 
+.footer-col .dev-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d0d3da;
+}
+
+.footer-col .dev-link--pronto {
+  color: #7d818b;
+}
+
 .footer-bottom {
   border-top: 2px solid var(--color-padel);
   padding: 18px 0;

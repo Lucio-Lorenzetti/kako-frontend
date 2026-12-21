@@ -1,6 +1,5 @@
 import { useState } from "react";
 import api from "../../api/api";
-import "../../styles/Account/CambiarPassword.css";
 
 // Mismo formulario para admin y usuario comun: el endpoint /me/password
 // no depende del rol, solo del token del usuario logueado.
@@ -59,21 +58,23 @@ export default function CambiarPassword() {
   };
 
   return (
-    <form className="cambiar-password-form" onSubmit={handleSubmit}>
-      <label>
+    <form className="pg-form" onSubmit={handleSubmit}>
+      <label className="hm-campo">
         Contraseña actual
         <input
           type="password"
+          autoComplete="current-password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
           required
         />
       </label>
 
-      <label>
+      <label className="hm-campo">
         Contraseña nueva
         <input
           type="password"
+          autoComplete="new-password"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           minLength={8}
@@ -81,10 +82,11 @@ export default function CambiarPassword() {
         />
       </label>
 
-      <label>
+      <label className="hm-campo">
         Confirmar contraseña nueva
         <input
           type="password"
+          autoComplete="new-password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           minLength={8}
@@ -92,10 +94,10 @@ export default function CambiarPassword() {
         />
       </label>
 
-      {error && <p className="cambiar-password-error">{error}</p>}
-      {success && <p className="cambiar-password-success">{success}</p>}
+      {error && <p className="pg-aviso pg-aviso--error" role="alert">{error}</p>}
+      {success && <p className="pg-aviso pg-aviso--ok" role="status">{success}</p>}
 
-      <button type="submit" disabled={loading}>
+      <button type="submit" className="hm-btn hm-btn--primary hm-btn--ancho" disabled={loading}>
         {loading ? "Guardando..." : "Cambiar contraseña"}
       </button>
     </form>
