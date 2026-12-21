@@ -186,6 +186,60 @@ small.pn-ajustado { display: block; font-size: 12px; font-weight: 700; }
 .pn-dato span { font-weight: 700; }
 .pn-dato small { font-size: 14px; }
 
-@media (max-width: 860px) {
-  .pn-filtros .hm-campo { flex: 1 1 140px; }
+/* En el celular los filtros van de a dos y cada fila de la tabla es una tarjeta */
+@media (max-width: 700px) {
+  .pn-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pn-filtros > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pn-paginas { justify-content: center; }
+
+  .pn-tabla {
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  .pn-tabla table { display: block; min-width: 0; }
+  .pn-tabla thead { display: none; }
+  .pn-tabla tbody { display: grid; gap: 12px; }
+
+  .pn-tabla tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    border-top: 4px solid var(--hm-violeta);
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  .pn-tabla td,
+  .pn-tabla td:first-child {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-weight: 700;
+  }
+
+  .pn-tabla td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+  }
+
+  .pn-tabla td[colspan],
+  .pn-tabla .pn-ancho,
+  .pn-tabla td:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .pn-tabla td > select.pn-control { width: 100%; }
+  .pn-detalle { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
 }

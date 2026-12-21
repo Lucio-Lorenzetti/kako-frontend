@@ -173,18 +173,18 @@ export default function Reservas() {
 
                     return (
                       <tr key={reserva.id}>
-                        <td>{diaFormateado}</td>
-                        <td>{horaFormateada}</td>
-                        <td>{reserva.cancha}</td>
-                        <td>{reserva.usuario?.nombre ?? reserva.nombre_jugador ?? "—"}</td>
-                        <td>{reserva.cantidad_jugadores ?? "—"}</td>
-                        <td>
+                        <td data-label="Día">{diaFormateado}</td>
+                        <td data-label="Hora">{horaFormateada}</td>
+                        <td data-label="Cancha">{reserva.cancha}</td>
+                        <td data-label="Usuario">{reserva.usuario?.nombre ?? reserva.nombre_jugador ?? "—"}</td>
+                        <td data-label="Jugadores">{reserva.cantidad_jugadores ?? "—"}</td>
+                        <td data-label="Buscar pareja">
                           {reserva.buscar_pareja === null || reserva.buscar_pareja === undefined
                             ? "—" : reserva.buscar_pareja
                             ? "Sí"
                             : "No"}
                         </td>
-                        <td>{reserva.usuario?.celular ?? reserva.whatsapp ?? "—"}</td>
+                        <td data-label="Celular">{reserva.usuario?.celular ?? reserva.whatsapp ?? "—"}</td>
                       </tr>
                     );
                   })

@@ -181,14 +181,14 @@ export default function Dashboard() {
               {reservas.map((reserva) => (
                 <React.Fragment key={reserva.id}>
                   <tr>
-                    <td>{reserva.turno?.hora?.slice(0, 5) || "—"}</td>
-                    <td>{reserva.turno?.cancha || "—"}</td>
-                    <td>
+                    <td data-label="Horario">{reserva.turno?.hora?.slice(0, 5) || "—"}</td>
+                    <td data-label="Cancha">{reserva.turno?.cancha || "—"}</td>
+                    <td data-label="Usuario">
                       {reserva.user?.nombre ??
                         reserva.nombre_jugador ??
                         "—"}
                     </td>
-                    <td>
+                    <td data-label="Acción">
                       <button
                         onClick={() => toggleExpand(reserva.id)}
                         className="hm-btn hm-btn--ghost hm-btn--chico"
@@ -261,8 +261,8 @@ export default function Dashboard() {
             <tbody>
               {/* FILA INTERIOR */}
               <tr>
-            <td>Interior</td>
-            <td>
+            <td data-label="Cancha">Interior</td>
+            <td data-label="Estado">
               <button
                 onClick={() => toggleCancha("Interior")}
                 className={`hm-btn hm-btn--chico ${habilitadoInterior ? "hm-btn--ghost" : "hm-btn--peligro"}`}
@@ -270,7 +270,7 @@ export default function Dashboard() {
                 {habilitadoInterior ? "Habilitada" : "Deshabilitada"}
               </button>
             </td>
-            <td>
+            <td data-label="Jugadores" className="pn-ancho">
               <button
                 onClick={() => toggleRequiere4("Interior")}
                 className="hm-btn hm-btn--ghost hm-btn--chico"
@@ -278,7 +278,7 @@ export default function Dashboard() {
                 {requiere4Interior ? "Solo 4 jugadores" : "Libre (2 o 4)"}
               </button>
             </td>
-            <td>
+            <td data-label="Precio total">
               {/* Contenedor para el símbolo pegado al input */}
               <div className="pn-precio">
                 <span>$</span>
@@ -293,7 +293,7 @@ export default function Dashboard() {
                 />
               </div>
             </td>
-            <td>
+            <td data-label="Seña requerida">
               <div className="pn-precio">
                 <span>$</span>
                 <input
@@ -307,7 +307,7 @@ export default function Dashboard() {
                 />
               </div>
             </td>
-            <td>
+            <td data-label="Acción" className="pn-ancho">
               <button
                 onClick={() => handleGuardarPrecio("Interior")}
                 className="hm-btn hm-btn--primary hm-btn--chico"
@@ -319,8 +319,8 @@ export default function Dashboard() {
           </tr>
               {/* FILA EXTERIOR (Repite la misma lógica de "input-with-symbol") */}
               <tr>
-            <td>Exterior</td>
-            <td>
+            <td data-label="Cancha">Exterior</td>
+            <td data-label="Estado">
               <button
                 onClick={() => toggleCancha("Exterior")}
                 className={`hm-btn hm-btn--chico ${habilitadoExterior ? "hm-btn--ghost" : "hm-btn--peligro"}`}
@@ -328,7 +328,7 @@ export default function Dashboard() {
                 {habilitadoExterior ? "Habilitada" : "Deshabilitada"}
               </button>
             </td>
-            <td>
+            <td data-label="Jugadores" className="pn-ancho">
               <button
                 onClick={() => toggleRequiere4("Exterior")}
                 className="hm-btn hm-btn--ghost hm-btn--chico"
@@ -336,7 +336,7 @@ export default function Dashboard() {
                 {requiere4Exterior ? "Solo 4 jugadores" : "Libre (2 o 4)"}
               </button>
             </td>
-            <td>
+            <td data-label="Precio total">
               {/* Contenedor para el símbolo pegado al input */}
               <div className="pn-precio">
                 <span>$</span>
@@ -351,7 +351,7 @@ export default function Dashboard() {
                 />
               </div>
             </td>
-            <td>
+            <td data-label="Seña requerida">
               <div className="pn-precio">
                 <span>$</span>
                 <input
@@ -365,7 +365,7 @@ export default function Dashboard() {
                 />
               </div>
             </td>
-            <td>
+            <td data-label="Acción" className="pn-ancho">
               <button
                 onClick={() => handleGuardarPrecio("Exterior")}
                 className="hm-btn hm-btn--primary hm-btn--chico"

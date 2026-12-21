@@ -131,8 +131,8 @@ export default function Turnos() {
 
                   return (
                     <tr key={turno.id}>
-                      <td>{turno.fecha ? turno.fecha.split("T")[0].split("-").reverse().slice(0, 2).join("/") : "-"}</td>
-                      <td>
+                      <td data-label="Día">{turno.fecha ? turno.fecha.split("T")[0].split("-").reverse().slice(0, 2).join("/") : "-"}</td>
+                      <td data-label="Horario">
                         <strong className={estaAjustado ? "pn-ajustado" : ""}>
                           {horaLimpia}
                         </strong>
@@ -142,15 +142,15 @@ export default function Turnos() {
                           </small>
                         )}
                       </td>
-                      <td>{turno.cancha}</td>
-                      <td>
+                      <td data-label="Cancha">{turno.cancha}</td>
+                      <td data-label="Estado">
                         <select value={turno.estado} onChange={(e) => handleEstadoChange(turno.id, e.target.value)} className={`pn-control ${turno.estado?.toLowerCase() || ""}`}>
                           <option value="disponible">Disponible</option>
                           <option value="reservado">Reservado</option>
                           <option value="inactivo">Inactivo</option>
                         </select>
                       </td>
-                      <td>
+                      <td data-label="Ajustar">
                         {estaAjustado ? (
                           <button
                             className="hm-btn hm-btn--ghost hm-btn--chico"

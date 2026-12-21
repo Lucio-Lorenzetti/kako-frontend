@@ -171,9 +171,9 @@ export default function Usuarios() {
                 {displayedUsuarios.length > 0 ? (
                   displayedUsuarios.map((usuario) => (
                     <tr key={usuario.id}>
-                      <td>{usuario.name} {usuario.apellido ?? ""}</td>
-                      <td>{usuario.email}</td>
-                      <td>
+                      <td data-label="Nombre" className="pn-ancho">{usuario.name} {usuario.apellido ?? ""}</td>
+                      <td data-label="Email" className="pn-ancho">{usuario.email}</td>
+                      <td data-label="Rol">
                         <select
                           value={usuario.role}
                           onChange={(e) =>
@@ -186,7 +186,7 @@ export default function Usuarios() {
                           <option value="developer">Developer</option>
                         </select>
                       </td>
-                      <td>
+                      <td data-label="Estado">
                         <select
                           value={usuario.estado}
                           onChange={(e) =>
@@ -198,7 +198,7 @@ export default function Usuarios() {
                           <option value="Inactivo">Inactivo</option>
                         </select>
                       </td>
-                      <td>
+                      <td data-label="Acciones">
                         <button
                           className="hm-btn hm-btn--peligro hm-btn--chico"
                           onClick={() => handleEliminarUsuario(usuario.id)}

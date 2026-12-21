@@ -80,6 +80,11 @@
 
 .hm-campo input::placeholder { color: #767676; }
 
+/* El iPhone le da a la fecha un ancho propio que se sale de la columna */
+.hm-campo { min-width: 0; }
+.hm-campo input[type="date"] { min-width: 0; -webkit-appearance: none; appearance: none; }
+.hm-campo input::-webkit-date-and-time-value { text-align: left; }
+
 .hm-campo input:focus,
 .hm-campo select:focus,
 .pn-control:focus {
