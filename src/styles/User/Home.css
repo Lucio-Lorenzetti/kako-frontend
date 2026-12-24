@@ -94,25 +94,11 @@
   color: var(--hm-violeta);
 }
 
-.hm-menu-btn {
+/* Barra de abajo (solo celular), como en una app */
+.hm-tabbar,
+.hm-mas,
+.hm-tabbar__fondo {
   display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  width: 40px;
-  height: 40px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  cursor: pointer;
-}
-
-.hm-menu-btn span {
-  display: block;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--hm-blanco);
 }
 
 /* ---------- Foco visible ---------- */
@@ -121,7 +107,10 @@
 .hm-nav a:focus-visible,
 .hm-nav__link:focus-visible,
 .hm-nav__admin:focus-visible,
-.hm-menu-btn:focus-visible,
+.hm-tabbar a:focus-visible,
+.hm-tabbar button:focus-visible,
+.hm-mas a:focus-visible,
+.hm-mas button:focus-visible,
 .hm-header__logo:focus-visible,
 .hm-slot:focus-visible {
   outline: 3px solid var(--hm-focus);
@@ -956,6 +945,7 @@
   min-height: 360px;
   border-radius: 24px;
   overflow: hidden;
+  background: #e5e3df; /* gris del mapa, por si Google tarda o se dibuja chico */
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
 }
 
@@ -976,39 +966,116 @@
 }
 
 @media (max-width: 860px) {
-  .hm-menu-btn {
-    display: flex;
-  }
+  :root { --hm-tabbar-h: calc(52px + env(safe-area-inset-bottom)); }
 
-  .hm-nav {
-    position: absolute;
-    top: var(--hm-header-h);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    padding: 10px 14px 16px;
-    background: var(--hm-violeta);
-    display: none;
-  }
-
-  .hm-nav.is-open {
-    display: flex;
-  }
-
+  /* Arriba quedan solo el logo y los botones de cuenta; las secciones van abajo */
   .hm-nav a,
-  .hm-nav__link {
-    padding: 13px 12px;
-    font-size: 16px;
+  .hm-nav--panel { display: none; }
+  .hm-nav__admin { margin-left: 4px; }
+
+  body:has(.hm-tabbar) .hm-screen { padding-bottom: calc(24px + var(--hm-tabbar-h)); }
+  body:has(.hm-tabbar) .site-footer { padding-bottom: var(--hm-tabbar-h); }
+
+  .hm-tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    height: var(--hm-tabbar-h);
+    padding: 0 4px env(safe-area-inset-bottom);
+    display: flex;
+    background: rgba(150, 119, 157, 0.85);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow: 0 -2px 12px rgba(51, 51, 51, 0.12);
   }
 
-  .hm-nav__admin {
-    margin: 8px 0 0;
-    padding: 10px 12px;
-    font-size: 15px;
-    text-align: center;
+  .hm-tabbar a,
+  .hm-tabbar a:visited,
+  .hm-tabbar button {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--hm-blanco);
+    -webkit-tap-highlight-color: transparent;
   }
+
+  /* Íconos de línea, como Instagram: la sección actual va con trazo más grueso */
+  .hm-tabbar svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.6;
+    transition: transform 0.16s ease-out;
+  }
+
+  .hm-tabbar a:active svg,
+  .hm-tabbar button:active svg { transform: scale(0.9); }
+
+  .hm-tabbar [aria-current] svg,
+  .hm-tabbar a.active svg,
+  .hm-tabbar [aria-expanded="true"] svg { stroke-width: 2.6; }
+
+  /* Panel "Más" del administrador */
+  .hm-tabbar__fondo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 48;
+  }
+
+  .hm-mas {
+    position: fixed;
+    right: 10px;
+    bottom: calc(var(--hm-tabbar-h) + 10px);
+    z-index: 49;
+    min-width: 210px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    transform-origin: bottom right;
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    visibility: hidden;
+    transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 0.2s;
+  }
+
+  .hm-mas.is-open {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .hm-mas a,
+  .hm-mas a:visited,
+  .hm-mas button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--hm-texto);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .hm-mas svg { width: 18px; height: 18px; color: var(--hm-violeta); }
+  .hm-mas a.active { background: rgba(150, 119, 157, 0.18); }
+  .hm-mas button { border-top: 1px solid rgba(150, 119, 157, 0.25); border-radius: 0 0 12px 12px; }
 
   .hm-hero__inner {
     flex-direction: column;
@@ -1070,6 +1137,25 @@
     width: 100%;
     height: 340px;
     min-height: 0;
+  }
+
+  /* En el celular la foto queda detrás del texto: va sobre vidrio claro, como el hero */
+  .hm-contacto__panel {
+    padding: 24px 18px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+    color: var(--hm-texto);
+    text-shadow: none;
+  }
+
+  .hm-contacto__panel .hm-eyebrow,
+  .hm-contacto__panel .hm-info dt {
+    color: #5e4566; /* violeta más oscuro: se lee sobre el vidrio */
+    border-color: var(--hm-violeta);
   }
 
   /* En celular todas las tarjetas de servicios tienen el panel igual, de lado a lado */
